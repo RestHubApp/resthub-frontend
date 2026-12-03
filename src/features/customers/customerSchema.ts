@@ -27,7 +27,7 @@ const fields = {
 export function customerSchema(needsConsent: boolean) {
   return z.object(fields).refine((values) => !needsConsent || values.consent, {
     path: ['consent'],
-    message: 'Sin su consentimiento no se puede guardar al cliente en la libreta.',
+    error: 'Sin su consentimiento no se puede guardar al cliente en la libreta.',
   })
 }
 

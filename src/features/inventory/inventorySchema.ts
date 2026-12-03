@@ -91,7 +91,7 @@ export const adjustmentSchema = z
   })
   .refine((values) => values.mode === 'count' || parseDecimal(values.quantity) > 0, {
     path: ['quantity'],
-    message: 'Una diferencia tiene que ser mayor que cero',
+    error: 'Una diferencia tiene que ser mayor que cero',
   })
 
 export type AdjustmentValues = z.infer<typeof adjustmentSchema>
