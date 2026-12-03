@@ -53,7 +53,7 @@ async function exchange(code: string): Promise<PreviewEntryOutcome> {
  * archivo, para que no quede en el historial ni se vea en la pantalla aunque el
  * archivo no llegue.
  */
-export async function enterPreview(): Promise<PreviewEntryOutcome> {
+async function enterPreview(): Promise<PreviewEntryOutcome> {
   // Solo una pestaña cargada en esta ruta guarda la sesión en su
   // `sessionStorage`. Si se llegó navegando dentro de la aplicación, se carga
   // de nuevo, con el código todavía en la dirección. No se recarga «lo mismo»:

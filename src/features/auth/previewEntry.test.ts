@@ -76,11 +76,12 @@ afterEach(() => {
   unstubAllGlobals()
 })
 
+// `enterPreview` es privado: se ejercita por `enterPreviewOnce` con el módulo recién cargado.
 describe('enterPreview', () => {
   it('si se llegó navegando desde una pestaña normal, carga una vez la ruta de canje de la aplicación', async () => {
-    const { enterPreview, location } = await page({ loadedIn: '/pedidos', browsedTo: '/Vista-Previa#codigo=abc' })
+    const { enterPreviewOnce, location } = await page({ loadedIn: '/pedidos', browsedTo: '/Vista-Previa#codigo=abc' })
 
-    expect(await enterPreview()).toBe('reloading')
+    expect(await enterPreviewOnce('default')).toBe('reloading')
 
     expect(location.reload).not.toHaveBeenCalled()
     expect(location.replace).toHaveBeenCalledTimes(1)
@@ -90,10 +91,10 @@ describe('enterPreview', () => {
 
   it('una pestaña cargada en la ruta escrita con mayúsculas o escapes canjea sin recargar', async () => {
     for (const route of ['/Vista-Previa', '/vista%2Dprevia/']) {
-      const { enterPreview, location } = await page({ loadedIn: `${route}#codigo=abc` })
+      const { enterPreviewOnce, location } = await page({ loadedIn: `${route}#codigo=abc` })
       previewServerCuts()
 
-      expect(await enterPreview()).toBe('offline')
+      expect(await enterPreviewOnce('default')).toBe('offline')
 
       expect(location.reload).not.toHaveBeenCalled()
       expect(location.replace).not.toHaveBeenCalled()
@@ -102,12 +103,12 @@ describe('enterPreview', () => {
   })
 
   it('el código ya salió de la barra al cargar la página y el canje lo toma de la memoria', async () => {
-    const { enterPreview, location } = await page({ loadedIn: LOADED_WITH_CODE })
+    const { enterPreviewOnce, location } = await page({ loadedIn: LOADED_WITH_CODE })
     // Antes de bajar la pantalla de canje: si su archivo no llegara, el código ya no está.
     expect(location.hash).toBe('')
     previewServerCuts()
 
-    await enterPreview()
+    await enterPreviewOnce('default')
 
     expect(exchanges).toEqual([{ code: 'abc' }])
   })
