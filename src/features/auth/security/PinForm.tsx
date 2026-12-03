@@ -10,7 +10,7 @@ import * as icons from '@/components/icons'
 
 const schema = z
   .object({ pin: pinRule, confirm: z.string() })
-  .refine((values) => values.pin === values.confirm, { message: 'Los dos PIN no coinciden', path: ['confirm'] })
+  .refine((values) => values.pin === values.confirm, { error: 'Los dos PIN no coinciden', path: ['confirm'] })
 
 type PinFormValues = z.infer<typeof schema>
 

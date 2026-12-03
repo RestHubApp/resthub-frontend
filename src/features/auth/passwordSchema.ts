@@ -9,11 +9,11 @@ export const changePasswordSchema = z
     confirm_password: z.string(),
   })
   .refine((values) => values.new_password === values.confirm_password, {
-    message: 'Las dos contraseñas no coinciden',
+    error: 'Las dos contraseñas no coinciden',
     path: ['confirm_password'],
   })
   .refine((values) => values.new_password !== values.current_password, {
-    message: 'La nueva contraseña tiene que ser distinta de la actual',
+    error: 'La nueva contraseña tiene que ser distinta de la actual',
     path: ['new_password'],
   })
 

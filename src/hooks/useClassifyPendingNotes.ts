@@ -26,6 +26,7 @@ export function useClassifyPendingNotes(items: readonly OrderNoteClassification[
   )
   useEffect(() => {
     const fresh = pending.filter((key) => !ordered.current.has(key))
+    // eslint-disable-next-line react-you-might-not-need-an-effect/no-event-handler -- reacciona a notas que llegan del servidor, no a una acción de la persona: no hay manejador donde ponerlo
     if (fresh.length === 0 || isClassifying) {
       return
     }
