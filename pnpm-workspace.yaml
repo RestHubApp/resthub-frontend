@@ -78,6 +78,12 @@ overrides:
   # GHSA-3f7j-7jwc-fxfj (alto): systeminformation de @dotenvx/dotenvx, en la CLI de
   # shadcn, que no corre en la app.
   systeminformation@<5.33.16: 5.33.16
+  # GHSA-ghv9-86vm-4v8m (crítico): cross-spawn de eslint, solo al correr el lint.
+  cross-spawn@>=7.0.0 <7.1.0: 7.1.0
+  # GHSA-37g9-w4hg-h9qr (alto): ws de jsdom (Jest) y de lighthouse y
+  # puppeteer-core (huella de carbono), que no llegan al navegador.
+  ws@>=7.0.0 <7.5.14: 7.5.14
+  ws@>=8.0.0 <8.23.0: 8.23.0
 
 auditConfig:
   ignoreGhsas:
