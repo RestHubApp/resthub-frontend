@@ -28,6 +28,18 @@ describe('voidPath', () => {
   })
 })
 
+describe('voidExplanation', () => {
+  it('anular un comprobante simulado termina la frase sin «,.»', () => {
+    const text = voidExplanation(invoice({ status: 'simulated' }), false)
+    expect(text).toBe('La boleta B001-15 nunca fue válida ante SUNAT (es una simulación): se anula solo en RestHub, sin nota de crédito. El pedido quedará sin comprobante y podrás emitir otro.')
+    expect(text).not.toContain(',.')
+  })
+
+  it('cambiarlo conserva la coma antes del comprobante nuevo', () => {
+    expect(voidExplanation(invoice({ status: 'rejected' }), true)).toBe('La boleta B001-15 nunca fue válida ante SUNAT (SUNAT la rechazó): se anula solo en RestHub, sin nota de crédito, y luego se emitirá el comprobante nuevo.')
+  })
+})
+
 describe('voidOutcome', () => {
   it('anulado, y con el reemplazo cuando se cambió', () => {
     const voided = invoice({ is_voided: true })

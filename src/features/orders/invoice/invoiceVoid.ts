@@ -63,7 +63,9 @@ export function voidExplanation(invoice: Invoice, willReissue: boolean): string 
       return `Se enviará a SUNAT una nota de crédito que anula ${name}${then}`
     }
     case 'local': {
-      return `${capitalize(name)} nunca fue válida ante SUNAT (${localReason(invoice)}): se anula solo en RestHub, sin nota de crédito,${then}`
+      // Sin la coma ante el punto final de «anular» («crédito,. El pedido…»).
+      const comma = willReissue ? ',' : ''
+      return `${capitalize(name)} nunca fue válida ante SUNAT (${localReason(invoice)}): se anula solo en RestHub, sin nota de crédito${comma}${then}`
     }
     case 'resendFirst': {
       return `${capitalize(name)} todavía espera la respuesta de SUNAT. Primero reenvíala; cuando SUNAT la acepte o la rechace, podrás anularla.`
