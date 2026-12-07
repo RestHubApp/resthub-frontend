@@ -55,7 +55,7 @@ dejan.
 | `pnpm test:visual:ci` | Regresión visual de Chromium (escritorio y celular); el CI la corre en la imagen de Playwright (job `visual`) |
 | `pnpm test:visual` | Regresión visual en los tres navegadores; Firefox y WebKit solo en local |
 | `pnpm test:visual:update` | Regenera las líneas base de Chromium dentro de la imagen de Playwright (docker o podman). Ver `e2e/README.md` |
-| `pnpm a11y [axe] [keyboard] …` | Revisión de accesibilidad de cada ruta y modal con la sesión de cada rol (`checks/accessibility/`). Con `A11Y_STRICT=1` falla ante violaciones serious o critical de axe; el job `con-sesion` del CI corre `pnpm a11y axe keyboard` así |
+| `pnpm a11y [axe] [keyboard] …` | Revisión de accesibilidad de cada ruta y modal con la sesión de cada rol (`checks/accessibility/`). Con `A11Y_STRICT=1` falla ante violaciones serious o critical de axe; el job `con-sesion` del CI corre `pnpm a11y axe keyboard` así, repartido en cuatro partes con `A11Y_SHARD` |
 
 ### Pruebas
 
@@ -111,6 +111,7 @@ está en el CI.
 |---|---|
 | `VITE_API_URL` | Origen del backend en producción, sin `/api/v1` (por ejemplo `https://api.resthub.pe`). Vacía en desarrollo. Al compilar con ella, la CSP limita `connect-src` a la propia aplicación y a ese origen. **Defínela en Vercel** o `connect-src` queda abierto a cualquier https. |
 | `VITE_LOG_LEVEL` | Nivel mínimo de los logs del navegador. Por defecto `debug` en desarrollo y `warn` en producción. |
+| `VITE_FEEDBACK_FORM_URL` | Formulario https (por ejemplo, un Google Forms) donde el personal cuenta si algo va lento, pesa mucho o gasta batería. El perfil lo ofrece en «Uso eficiente», junto a los consejos de uso; sin la variable, el enlace no aparece. **Defínela en Vercel.** |
 
 ## Tipos del API
 
@@ -175,6 +176,13 @@ pnpm carbon:browser        # modo navegador (el del CI): sirve la compilación c
 pnpm carbon --verbose      # lista los archivos que más pesan de cada ruta
 ```
 
+El informe también da el indicador **SCI** (Software Carbon Intensity, ISO/IEC
+21031:2024) de cada ruta: `SCI = (E × I) + M` por `R`, con `R` una primera visita
+sin caché, `E` la energía de la transferencia, `I` la intensidad de la red
+(media mundial de SWD v4) y `M` las emisiones de fabricación del hardware que le
+tocan a la visita (`scripts/carbon/sci.ts`). Sale del mismo modelo que la nota, así
+que suma los mismos gramos, separados en operación y fabricación; `--json` lo guarda.
+
 Cada visita es de un contexto nuevo (sin caché). La del mesero entra con una
 sesión de prueba y el API responde datos vacíos: sus bytes no se cuentan. Si
 Chromium no arranca en WSL (falta `libnspr4`), `pnpm carbon` no lo necesita; para
@@ -197,7 +205,8 @@ Lo que mantiene la primera visita liviana:
 - **El service worker precachea solo el armazón** (lo que enlaza `index.html`:
   8 archivos, no los 123 de antes (casi todas las pantallas y bibliotecas)). Cada pantalla se
   guarda la primera vez que se abre (`runtimeCaching`, con `clientsClaim` para
-  que lo haga desde la primera sesión) y, para no romper el modo sin señal, al
+  que lo haga desde la primera sesión; con `skipWaiting`, una versión nueva toma
+  el control en la siguiente recarga, lo comprueba `checks/pwa/swActivation.mjs`) y, para no romper el modo sin señal, al
   entrar con sesión y tres segundos después de que el service worker está
   listo se bajan las pantallas que el mesero necesita sin conexión
   (`offline: true` en `router/screens/ordersScreens.ts`,
@@ -319,7 +328,9 @@ celular del mesero nunca baja este código.
   `two_factor_setup_required` (o cualquier petición responde 403
   `two_factor_setup_required`), el armazón solo muestra el alta de la
   verificación (`TwoFactorSetupView`, en `AccountSetupGate` junto a la
-  contraseña temporal); al confirmar el primer código la plataforma se abre.
+  contraseña temporal). Al confirmar el primer código se muestran los códigos
+  de recuperación y la plataforma se abre recién con «Ya los guardé», aunque
+  mientras tanto la cuenta releída ya no pida el alta.
   Para la administración no se ofrece desactivarla.
 - Vence y se renueva igual para las dos clases (`hooks/useTokenRenewal.ts`,
   `POST /auth/refresh` cinco minutos antes) y se relee con `GET /auth/me`.
@@ -363,11 +374,12 @@ vista previa se usa de verdad (tomar pedidos, cobrar, encolar sin señal).
    deja la barra y el historial. La ruta se reconoce como la compara React
    Router (sin distinguir mayúsculas, decodificada, con o sin barra final:
    `/Vista-Previa/` o `/vista%2Dprevia` cuentan) y queda escrita como
-   `/vista-previa`. El `loader` de la ruta (`features/auth/previewEntry.ts`,
-   fuera de las guardas) toma el código de memoria y lo canjea con
-   `POST /auth/preview`, sin credencial (`withoutCredential`): tampoco manda
-   la de una vista previa ya abierta en esa pestaña. Es el `loader` y no un
-   efecto: corre una vez por carga, aunque el modo estricto repita los efectos.
+   `/vista-previa`. La ruta (`features/auth/PreviewEntryRoute.tsx` y
+   `previewEntry.ts`, fuera de las guardas) toma el código de memoria y lo
+   canjea con `POST /auth/preview`, sin credencial (`withoutCredential`):
+   tampoco manda la de una vista previa ya abierta en esa pestaña. No es un
+   efecto: la pantalla lee el canje con `use` y `enterPreviewOnce` lo corre una
+   sola vez por llegada a la ruta, aunque el modo estricto renderice dos veces.
    Si se llegó navegando desde una pestaña normal, carga una sola vez
    `/vista-previa` con el fragmento (`location.replace`), nunca `reload()`.
    Si el servidor lo acepta (`preview: true`), entra al armazón normal; si no,

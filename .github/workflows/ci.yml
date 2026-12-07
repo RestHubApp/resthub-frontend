@@ -15,6 +15,13 @@ concurrency:
 env:
   NODE_VERSION: '24'
 
+# Dentro de un contenedor, `run` usa `sh -e` en vez de `bash -eo pipefail`: sin
+# esto, una tubería que falla pasa por buena y la trampa EXIT de dash cambia el
+# código de salida del paso.
+defaults:
+  run:
+    shell: bash
+
 jobs:
   frontend:
     name: Frontend
@@ -23,19 +30,16 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Instalar pnpm
-        uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
       - name: Instalar Node
-        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: pnpm
 
       - name: Instalar dependencias
         run: pnpm install --frozen-lockfile
-
-      - name: ESLint
-        run: pnpm lint
 
       # Archivos, dependencias y exports que nadie usa.
       - name: Código sin uso (knip)
@@ -58,6 +62,11 @@ jobs:
       - name: Verificación de tipos y compilación
         run: pnpm build
 
+      # El service worker nuevo se activa solo (skipWaiting + clientsClaim): si no,
+      # tras un despliegue la app abierta sigue con la versión vieja al recargar.
+      - name: Activación del service worker
+        run: node checks/pwa/swActivation.mjs dist
+
       # Porcentaje de expresiones con tipo conocido (sin any): no puede bajar de 99,7 %.
       - name: Cobertura de tipos
         run: pnpm type-coverage
@@ -69,6 +78,32 @@ jobs:
       # Dependencias con vulnerabilidades conocidas de severidad alta o crítica.
       - name: Auditoría de dependencias
         run: pnpm audit --audit-level high
+
+  # ESLint con reglas que leen los tipos tarda más de dos minutos: va en su propia
+  # máquina, en paralelo con el resto de las revisiones del job de arriba.
+  lint:
+    name: ESLint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Instalar pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - name: Instalar Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+
+      - name: Instalar dependencias
+        run: pnpm install --frozen-lockfile
+
+      - name: ESLint
+        run: pnpm lint
+
+      - name: Acciones fijadas al mismo commit en todos los workflows
+        run: pnpm check:actions
 
   # Análisis estático con Semgrep y búsqueda de secretos en el historial con
   # gitleaks. ESLint security corre en el job de arriba. El detalle y los falsos
@@ -83,7 +118,7 @@ jobs:
           fetch-depth: 0
 
       - name: Instalar uv
-        uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
 
       - name: Semgrep
         env:
@@ -102,6 +137,18 @@ jobs:
             "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
           echo "${GITLEAKS_SHA256}  $RUNNER_TEMP/gitleaks.tar.gz" | sha256sum -c -
           tar -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP" gitleaks
+          # Canario: con la configuración del repo, gitleaks tiene que detectar
+          # un token de GitHub recién generado. Si .gitleaks.toml pierde las
+          # reglas por omisión, el escaneo del historial pasaría sin buscar
+          # nada. --exit-code 42 evita que un error de configuración pase por
+          # detección.
+          canary="$(mktemp -d)"
+          git -C "$canary" init -q
+          cp .gitleaks.toml "$canary/"
+          printf 'const t = "ghp_%s"\n' "$(head -c 96 /dev/urandom | base64 | tr -dc 'A-Za-z0-9' | head -c 36)" > "$canary/canario.ts"
+          git -C "$canary" add . && git -C "$canary" -c user.name=ci -c user.email=ci@local commit -qm canario
+          rc=0; "$RUNNER_TEMP/gitleaks" git --no-banner --redact --exit-code 42 --log-opts=HEAD "$canary" || rc=$?
+          [ "$rc" -eq 42 ] || { echo "gitleaks no detectó el canario (rc=$rc): .gitleaks.toml no carga las reglas" >&2; exit 1; }
           "$RUNNER_TEMP/gitleaks" git --no-banner --redact --log-opts=HEAD .
   # Pruebas de contrato del consumidor (Pact): las funciones reales de src/api
   # contra el servidor simulado de Pact. Generan el pact que el backend
@@ -113,10 +160,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Instalar pnpm
-        uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
       - name: Instalar Node
-        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: pnpm
@@ -128,7 +175,7 @@ jobs:
         run: pnpm test:contract
 
       - name: Guardar el pact generado
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: pact-resthub-frontend-resthub-backend
           path: pacts/
@@ -163,7 +210,7 @@ jobs:
           path: backend
 
       - name: Instalar uv
-        uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           python-version: '3.13'
 
@@ -174,10 +221,10 @@ jobs:
         run: uv run --no-dev python scripts/export_openapi.py "$GITHUB_WORKSPACE/openapi.json"
 
       - name: Instalar pnpm
-        uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
       - name: Instalar Node
-        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: pnpm
@@ -204,14 +251,17 @@ jobs:
     name: Huella de carbono (A+ en la primera visita)
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      options: --ipc=host
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Instalar pnpm
-        uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
       - name: Instalar Node
-        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: pnpm
@@ -219,15 +269,15 @@ jobs:
       - name: Instalar dependencias
         run: pnpm install --frozen-lockfile
 
-      - name: Instalar Chromium de Playwright
-        run: npx playwright install --with-deps chromium
+      - name: Navegadores de la imagen
+        uses: ./.github/actions/navegadores-imagen
 
       - name: Medir la primera visita de cada ruta
         run: pnpm carbon:browser --verbose --json carbon.json
 
       - name: Subir la medición
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: huella-de-carbono
           path: carbon.json
@@ -236,10 +286,26 @@ jobs:
   # Pruebas de extremo a extremo con Playwright (solo Chromium) contra el
   # backend de develop, con una base SQLite propia migrada y sembrada. La
   # regresión visual corre en el job `visual`, dentro de la imagen de Playwright.
+  #
+  # Se reparten en tres máquinas (`--shard`), cada una con su propio backend y su
+  # propia base: así no compiten por la CPU ni por SQLite. El job `e2e-report`
+  # junta sus reportes y es el que lleva el nombre «E2E (Playwright)».
+  #
+  # Corren dentro de la imagen oficial de Playwright, como `visual` y `carbon`: la
+  # imagen ya trae Chromium y sus librerías, así que no se instala nada con `apt`
+  # (el espejo de Ubuntu llegó a tardar diez minutos en dárselas). Su versión es la
+  # exacta de `playwright` en package.json; si no, falla «Navegadores de la imagen».
   e2e:
-    name: E2E (Playwright)
+    name: E2E (Playwright, parte ${{ matrix.shard }} de 3)
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 30
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      options: --ipc=host
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
     env:
       E2E_BACKEND_DIR: resthub-backend
       E2E_DB: ${{ github.workspace }}/.e2e/e2e.db
@@ -249,27 +315,77 @@ jobs:
       - name: Entorno (backend, dependencias y base sembrada)
         uses: ./.github/actions/entorno-e2e
 
-      - name: Instalar Chromium de Playwright
-        run: npx playwright install --with-deps chromium
+      - name: Navegadores de la imagen
+        uses: ./.github/actions/navegadores-imagen
 
       - name: Pruebas E2E (escritorio y celular a 390 px)
         env:
           E2E_DB_PREPARED: '1'
-        run: pnpm test:e2e
+          E2E_BLOB_DIR: e2e/.blob
+        run: pnpm test:e2e --shard=${{ matrix.shard }}/3
 
-      - name: Subir el reporte de Playwright
+      - name: Subir la parte del reporte
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: reporte-playwright
-          # Las carpetas del reporte empiezan con punto (e2e/.report): sin
-          # esto, upload-artifact v4 las descarta como ocultas.
+          name: reporte-playwright-parte-${{ matrix.shard }}
+          # Las carpetas empiezan con punto (e2e/.blob): sin esto, upload-artifact
+          # las descarta como ocultas.
           include-hidden-files: true
           path: |
-            e2e/.report
+            e2e/.blob
             e2e/.report-coverage-ui.json
             e2e/.results
           retention-days: 14
+
+  # Junta las tres partes en un solo reporte HTML y falla si alguna falló.
+  e2e-report:
+    name: E2E (Playwright)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: e2e
+    if: ${{ !cancelled() }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Instalar pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - name: Instalar Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+
+      - name: Instalar dependencias
+        run: pnpm install --frozen-lockfile
+
+      - name: Bajar las partes
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: reporte-playwright-parte-*
+          path: partes
+
+      - name: Juntar el reporte HTML
+        run: |
+          mkdir -p blobs
+          find partes -path '*/.blob/*.zip' -exec cp {} blobs/ \;
+          ls blobs
+          PLAYWRIGHT_HTML_OUTPUT_DIR=e2e/.report pnpm exec playwright merge-reports --reporter html blobs
+
+      - name: Subir el reporte de Playwright
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: reporte-playwright
+          include-hidden-files: true
+          path: e2e/.report
+          retention-days: 14
+
+      - name: Las tres partes pasaron
+        if: ${{ needs.e2e.result != 'success' }}
+        run: |
+          echo "::error::Alguna parte de la E2E falló (${{ needs.e2e.result }}): mira su job o el reporte."
+          exit 1
 
   # Regresión visual de Chromium (escritorio y celular) dentro de la imagen
   # oficial de Playwright, la misma con la que se generaron las líneas base
@@ -281,7 +397,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     container:
-      image: mcr.microsoft.com/playwright:v1.64.0-noble
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
       options: --ipc=host
     env:
       E2E_BACKEND_DIR: resthub-backend
@@ -292,13 +408,8 @@ jobs:
       - name: Entorno (backend, dependencias y base sembrada)
         uses: ./.github/actions/entorno-e2e
 
-      # Si `playwright` sube de versión y la imagen no, los navegadores que
-      # espera no están en ella.
-      - name: La imagen trae los navegadores de la versión instalada de Playwright
-        run: |
-          loc="$(pnpm exec playwright install --dry-run chromium-headless-shell | sed -n 's/.*Install location: *//p' | head -1)"
-          echo "Se espera: $loc"
-          test -d "$loc"
+      - name: Navegadores de la imagen
+        uses: ./.github/actions/navegadores-imagen
 
       - name: Regresión visual
         env:
@@ -307,7 +418,7 @@ jobs:
 
       - name: Subir el reporte y las diferencias
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: regresion-visual
           include-hidden-files: true

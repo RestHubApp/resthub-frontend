@@ -8,6 +8,7 @@ import { onSubmit } from '@/hooks/formSubmit'
 import { useAppForm } from '@/hooks/useAppForm'
 import { useReauthentication } from '@/store/reauthentication'
 import { type CurrentPasswordValues, currentPasswordSchema } from '@/services/securityRules'
+import * as icons from '@/components/icons'
 import { useReauthenticationConfirm } from './useReauthenticationConfirm'
 
 /**
@@ -28,7 +29,7 @@ export function ReauthenticationDialog() {
     resolver: zodResolver(currentPasswordSchema),
     defaultValues: { password: '' },
   })
-  const { confirm, isAskingCode, setCode } = useReauthenticationConfirm(() => {
+  const { confirm, submit, twoFactor } = useReauthenticationConfirm(() => {
     settle(true)
   })
   const cancel = () => {
@@ -48,9 +49,7 @@ export function ReauthenticationDialog() {
         noValidate
         className="flex flex-col gap-5"
         onSubmit={onSubmit(
-          handleSubmit((values) => {
-            confirm.mutate(values)
-          }),
+          handleSubmit(submit),
         )}
       >
         <PasswordField
@@ -60,12 +59,12 @@ export function ReauthenticationDialog() {
           field={register('password')}
           error={formState.errors.password?.message}
         />
-        {isAskingCode ? <TwoFactorCodeField onChange={setCode} /> : null}
+        {twoFactor.isAskingCode ? <TwoFactorCodeField onChange={twoFactor.setCode} error={twoFactor.error} /> : null}
         <FormFooter
           mutation={confirm}
           failureText="No se pudo confirmar la contraseña."
           onCancel={cancel}
-          submit={{ label: 'Confirmar', pendingLabel: 'Confirmando…', icon: 'key' }}
+          submit={{ label: 'Confirmar', pendingLabel: 'Confirmando…', icon: icons.key }}
         />
       </form>
     </FormDialog>

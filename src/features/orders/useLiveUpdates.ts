@@ -67,6 +67,7 @@ export function useLiveUpdates(): LiveStatus {
     }
 
     reportLiveStatus(channel, 'connecting')
+    // eslint-disable-next-line react-you-might-not-need-an-effect/no-adjust-state-on-prop-change, react-you-might-not-need-an-effect/no-external-store-subscription -- abre una conexión SSE con reintentos: el estado cambia por la red, no por las props, y el canal no es un almacén que se pueda leer al dibujar
     connect()
     return () => {
       controller.abort()

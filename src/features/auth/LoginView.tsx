@@ -1,10 +1,14 @@
 import { Navigate, useLocation } from 'react-router'
 
+import { currentHostname } from '@/services/currentHostname'
 import { paths } from '@/services/paths'
 import { isPreviewTab } from '@/services/tabStorage'
+import { restaurantSlugFromHost } from '@/services/tenantHost'
 import { LoginForm } from './LoginForm'
 import { LoginHeading } from './LoginHeading'
+import { LoginHelp } from './LoginHelp'
 import { LoginLayout } from './LoginLayout'
+import { LocalAccess } from './LocalAccess'
 
 /**
  * A dónde ir después de entrar.
@@ -32,13 +36,16 @@ export function LoginView() {
     return <Navigate to={paths.home} replace />
   }
 
+  const slug = restaurantSlugFromHost(currentHostname())
+  if (slug !== null) {
+    return <LocalAccess slug={slug} destination={destination} />
+  }
+
   return (
     <LoginLayout>
       <LoginHeading />
       <LoginForm destination={destination} />
-      <p className="m-0 text-sm leading-relaxed text-muted-foreground">
-        Tu cuenta la crea el encargado del restaurante. Si olvidaste tu contraseña, pídele que la restablezca.
-      </p>
+      <LoginHelp />
     </LoginLayout>
   )
 }

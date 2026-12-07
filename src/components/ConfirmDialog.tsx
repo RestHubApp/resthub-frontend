@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react'
 
+import { ConfirmAction } from './ConfirmAction'
 import { useReturnFocus } from './useReturnFocus'
 import {
   AlertDialog,
-  AlertDialogAction,
   AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
@@ -22,6 +22,8 @@ interface ConfirmDialogProps {
   readonly title: string
   readonly description: ReactNode
   readonly confirmLabel: string
+  /** El botón que cierra sin hacer nada; por omisión, «Cancelar». */
+  readonly cancelLabel?: string
   /** `default` para una accion afirmativa; `destructive` para una que quita algo. */
   readonly confirmVariant?: 'default' | 'destructive'
   readonly onConfirm: () => void
@@ -34,6 +36,7 @@ interface ConfirmDialogProps {
 /**
  * Confirmacion antes de una accion que no se deshace.
  *
+ * La confirmación se dispara una sola vez por apertura (`ConfirmAction`).
  * Reemplaza a `window.confirm`, que no toma el tema, no se puede leer bien en
  * todos los lectores de pantalla y en algunos navegadores se puede silenciar.
  */
@@ -44,6 +47,7 @@ export function ConfirmDialog({
   title,
   description,
   confirmLabel,
+  cancelLabel = 'Cancelar',
   confirmVariant = 'destructive',
   onConfirm,
   children,
@@ -67,10 +71,10 @@ export function ConfirmDialog({
         </AlertDialogHeader>
         {children}
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancelar</AlertDialogCancel>
-          <AlertDialogAction variant={confirmVariant} disabled={isConfirmDisabled} onClick={onConfirm}>
+          <AlertDialogCancel>{cancelLabel}</AlertDialogCancel>
+          <ConfirmAction variant={confirmVariant} disabled={isConfirmDisabled} onConfirm={onConfirm}>
             {confirmLabel}
-          </AlertDialogAction>
+          </ConfirmAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

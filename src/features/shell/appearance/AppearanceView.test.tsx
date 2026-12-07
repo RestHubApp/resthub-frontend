@@ -40,9 +40,13 @@ function pathOf(label: string): string | undefined {
   return TEST_SCREENS.find((entry) => entry.nav?.label === label)?.path
 }
 
+// Con la suite completa en CI, abrir el menú de Radix tras mover un elemento de
+// lista pasó del segundo que espera `findBy` por omisión.
+const MENU_WAIT = { timeout: 5000 }
+
 async function chooseFromMenu(user: ReturnType<typeof openAppearance>['user'], label: string, action: string) {
   await user.click(screen.getByRole('button', { name: `Acciones de ${label}` }))
-  await user.click(await screen.findByRole('menuitem', { name: action }))
+  await user.click(await screen.findByRole('menuitem', { name: action }, MENU_WAIT))
   // La acción corre cuando el menú ya se cerró y devolvió el foco.
   await waitFor(() => {
     expect(screen.queryByRole('menu')).not.toBeInTheDocument()
@@ -216,7 +220,10 @@ describe('AppearanceView: pestaña Menú', () => {
     expect(all).not.toContain('Personal')
   })
 
-  it('«Bajar» y «Subir» del «⋯» reordenan dentro del grupo, se anuncia el lugar y el orden se guarda', async () => {
+  // Una acción del «⋯» por prueba: la acción corre después de que Radix cierra el menú
+  // y devuelve el foco, y con la suite cargada el segundo menú abierto justo después
+  // a veces no llegaba a mostrarse.
+  it('«Bajar» del «⋯» reordena dentro del grupo, se anuncia el lugar y el orden se guarda', async () => {
     const { user } = openAppearance()
     await openTab(user, 'Menú')
     const [first = '', second = ''] = groupOrder(BAR)
@@ -227,9 +234,17 @@ describe('AppearanceView: pestaña Menú', () => {
     expect(screen.getAllByRole('status').some((node) => node.textContent === `${first}: lugar 2 de ${String(groupOrder(BAR).length)} en la barra de abajo.`)).toBe(true)
     const stored = useAppearance.getState().appearance.menu.order
     expect(stored.indexOf(pathOf(second) ?? '')).toBeLessThan(stored.indexOf(pathOf(first) ?? ''))
+  })
 
-    await chooseFromMenu(user, first, 'Subir')
-    expect(groupOrder(BAR).slice(0, 2)).toEqual([first, second])
+  it('«Subir» del «⋯» lleva la pantalla un lugar arriba dentro del grupo', async () => {
+    const { user } = openAppearance()
+    await openTab(user, 'Menú')
+    const [first = '', second = ''] = groupOrder(BAR)
+
+    await chooseFromMenu(user, second, 'Subir')
+
+    expect(groupOrder(BAR).slice(0, 2)).toEqual([second, first])
+    expect(screen.getAllByRole('status').some((node) => node.textContent === `${second}: lugar 1 de ${String(groupOrder(BAR).length)} en la barra de abajo.`)).toBe(true)
   })
 
   it('subir la primera o bajar la última no se puede', async () => {
@@ -257,7 +272,7 @@ describe('AppearanceView: pestaña Menú', () => {
     expect(screen.getByText('Está llena: quita una para poner otra.')).toBeInTheDocument()
     const [outside = ''] = groupOrder(MORE)
     await user.click(screen.getByRole('button', { name: `Acciones de ${outside}` }))
-    expect(await screen.findByRole('menuitem', { name: 'Poner en la barra de abajo' })).toHaveAttribute('aria-disabled', 'true')
+    expect(await screen.findByRole('menuitem', { name: 'Poner en la barra de abajo' }, MENU_WAIT)).toHaveAttribute('aria-disabled', 'true')
     await user.keyboard('{Escape}')
 
     const [inside = ''] = groupOrder(BAR)

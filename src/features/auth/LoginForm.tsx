@@ -1,14 +1,15 @@
-import { useState } from 'react'
-
 import { ErrorMessage } from '@/components/ErrorMessage'
 import { FormMessage } from '@/components/FormMessage'
 import { Icon } from '@/components/Icon'
+import * as icons from '@/components/icons'
 import { TwoFactorCodeField } from '@/components/TwoFactorCodeField'
 import { Button } from '@/components/ui/button'
 import { useCredentialsForm } from '@/hooks/useCredentialsForm'
+import { useTwoFactorCode } from '@/hooks/useTwoFactorCode'
 import { hasCode } from '@/services/apiError'
 import { LoginFields } from './LoginFields'
-import { useLogin } from './useLogin'
+import { PlatformElsewhereNotice } from './PlatformElsewhereNotice'
+import { useLogin, withRestaurant } from './useLogin'
 
 /**
  * La contraseña temporal venció (401 `temporary_password_expired`, ASVS 6.4.1):
@@ -20,6 +21,8 @@ const EXPIRED_TEMPORARY_NOTICE =
 interface LoginFormProps {
   /** Ruta a la que se va después de entrar. */
   readonly destination: string
+  /** Slug del local por cuyo subdominio se entra: con él solo entra el personal de ese local. */
+  readonly restaurantSlug?: string | undefined
 }
 
 /**
@@ -27,14 +30,15 @@ interface LoginFormProps {
  * servidor. Si la cuenta usa la verificación en dos pasos, el servidor pide el
  * código y aparece el campo para escribirlo.
  */
-export function LoginForm({ destination }: LoginFormProps) {
+export function LoginForm({ destination, restaurantSlug }: LoginFormProps) {
   const access = useLogin(destination)
-  const [code, setCode] = useState('')
-  const [isAskingCode, setIsAskingCode] = useState(false)
+  const twoFactor = useTwoFactorCode()
   const { bind, errors, submit } = useCredentialsForm((credentials) => {
+    if (twoFactor.isMissing()) return
+    const withSlug = withRestaurant(credentials, restaurantSlug)
     access.mutate(
-      isAskingCode && code !== '' ? { ...credentials, otp_code: code } : credentials,
-      { onError: (error) => { if (hasCode(error, 'two_factor_required')) setIsAskingCode(true) } },
+      twoFactor.isAskingCode ? { ...withSlug, otp_code: twoFactor.code } : withSlug,
+      { onError: (error) => { if (hasCode(error, 'two_factor_required')) twoFactor.askCode() } },
     )
   })
   // Que pida el código no es un error: lo explica el campo que aparece.
@@ -43,8 +47,9 @@ export function LoginForm({ destination }: LoginFormProps) {
   return (
     <form noValidate className="flex flex-col gap-5" onSubmit={submit}>
       <LoginFields bind={bind} errors={errors} />
-      {isAskingCode ? <TwoFactorCodeField onChange={setCode} /> : null}
+      {twoFactor.isAskingCode ? <TwoFactorCodeField onChange={twoFactor.setCode} error={twoFactor.error} /> : null}
 
+      <PlatformElsewhereNotice response={access.data} />
       {hasFailed && hasCode(access.error, 'temporary_password_expired') ? (
         <FormMessage tone="error">{EXPIRED_TEMPORARY_NOTICE}</FormMessage>
       ) : null}
@@ -53,7 +58,7 @@ export function LoginForm({ destination }: LoginFormProps) {
       ) : null}
 
       <Button type="submit" className="w-full" disabled={access.isPending}>
-        <Icon name="signIn" size={18} />
+        <Icon glyph={icons.signIn} size={18} />
         <span>{access.isPending ? 'Entrando…' : 'Entrar'}</span>
       </Button>
     </form>

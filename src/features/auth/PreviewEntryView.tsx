@@ -1,7 +1,6 @@
-import { useLoaderData } from 'react-router'
-
 import { FormMessage } from '@/components/FormMessage'
 import { Icon } from '@/components/Icon'
+import * as icons from '@/components/icons'
 import { Button } from '@/components/ui/button'
 import { appUrl } from '@/services/leaveTab'
 import { paths } from '@/services/paths'
@@ -14,13 +13,13 @@ import { PreviewEntryPending } from './PreviewEntryPending'
 /**
  * Lo que queda en `/vista-previa` si el código no sirvió.
  *
- * Si sirvió, el `loader` ya llevó a la aplicación y esta pantalla no se ve.
+ * Si sirvió, `PreviewEntryRoute` ya llevó a la aplicación y esta pantalla no se ve.
  * El enlace de vuelta recarga la página: la pestaña deja de ser de vista
- * previa y vuelve a leer la sesión del navegador.
+ * previa y vuelve a leer la sesión del navegador. No hay «Reintentar»: el
+ * código ya salió de la dirección al cargar y se usa una sola vez, así que
+ * recargar no lo vuelve a canjear; se pide otro.
  */
-export function PreviewEntryView() {
-  const result = useLoaderData<PreviewEntryResult>()
-
+export function PreviewEntryView({ result }: { readonly result: PreviewEntryResult }) {
   if (result === 'reloading') {
     return <PreviewEntryPending />
   }
@@ -33,11 +32,6 @@ export function PreviewEntryView() {
           <p className="m-0 text-base text-muted-foreground">
             Pide otra desde «Vista previa» en la administración del sistema: cada código sirve una sola vez.
           </p>
-          <Button type="button" variant="outline" className="w-full" onClick={() => {
-            window.location.reload()
-          }}>
-            Reintentar
-          </Button>
           <Button asChild className="w-full">
             <a
               href={appUrl(paths.platform.preview)}
@@ -45,7 +39,7 @@ export function PreviewEntryView() {
                 useSession.getState().exitPreview()
               }}
             >
-              <Icon name="previous" size={18} />
+              <Icon glyph={icons.previous} size={18} />
               <span>Volver a la administración del sistema</span>
             </a>
           </Button>
