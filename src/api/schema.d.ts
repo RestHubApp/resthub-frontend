@@ -2577,6 +2577,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/public/restaurants/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Nombre público de un local por su slug (sin autenticación) */
+        get: operations["read_public_restaurant_api_v1_public_restaurants__slug__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/restaurant": {
         parameters: {
             query?: never;
@@ -4184,6 +4201,11 @@ export interface components {
             otp_code?: string | null;
             /** Password */
             password: string;
+            /**
+             * Restaurant Slug
+             * @description Slug del local por cuyo subdominio se entra. Con él, solo entra el personal de ese local.
+             */
+            restaurant_slug?: string | null;
         };
         /**
          * LookupStatusResponse
@@ -5106,6 +5128,16 @@ export interface components {
             sales: string;
         };
         /** PurchaseLineRequest */
+        /**
+         * PublicRestaurantResponse
+         * @description Lo mínimo público de un local, para la pantalla de acceso de su subdominio.
+         */
+        PublicRestaurantResponse: {
+            /** Name */
+            name: string;
+            /** Slug */
+            slug: string;
+        };
         PurchaseLineRequest: {
             /** Ingredient Id */
             ingredient_id: number;
@@ -23392,6 +23424,37 @@ export interface operations {
             };
             /** @description Demasiadas peticiones desde esta dirección. */
             429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    read_public_restaurant_api_v1_public_restaurants__slug__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicRestaurantResponse"];
+                };
+            };
+            /** @description No existe, está desactivado o es el local de muestra. */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

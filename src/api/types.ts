@@ -14,6 +14,7 @@ type PlatformAccessTokenResponse = components['schemas']['PlatformAdminAccessTok
 /** La respuesta de entrar o renovar: la sesión (de personal o de plataforma, según `kind`) y su token. */
 export type AccessTokenResponse = StaffAccessTokenResponse | PlatformAccessTokenResponse
 export type LoginRequest = components['schemas']['LoginRequest']
+export type PublicRestaurant = components['schemas']['PublicRestaurantResponse']
 export type ChangeOwnPasswordRequest = components['schemas']['ChangeOwnPasswordRequest']
 /** La sesión del personal de un restaurante: la cuenta, su restaurante y sus permisos. */
 export type StaffSession = components['schemas']['StaffSessionResponse']
