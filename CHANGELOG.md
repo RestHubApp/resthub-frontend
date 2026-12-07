@@ -1,5 +1,34 @@
 # Changelog
 
+## [0.5.0](https://github.com/RestHubApp/resthub-frontend/compare/v0.4.0...v0.5.0) (2026-12-07)
+
+
+### Funcionalidades
+
+* **auth:** acceso por subdominio de cada local y plataforma solo en admin ([d21bbde](https://github.com/RestHubApp/resthub-frontend/commit/d21bbded783d9eb334faee69af40c8594ed89ce3))
+* **auth:** acceso por subdominio de cada local y plataforma solo en admin ([f1896b4](https://github.com/RestHubApp/resthub-frontend/commit/f1896b45c83469ffb2fd1b340ead94d4ab1ddd95))
+* **perfil:** uso eficiente, formulario de comentarios e indicador SCI ([#125](https://github.com/RestHubApp/resthub-frontend/issues/125)) ([cb13f53](https://github.com/RestHubApp/resthub-frontend/commit/cb13f53f36950abd4e3fbc95b0e8aa6dfb3b35b5))
+* **seguridad:** recomendar la 2FA al entrar, rotación del sid y cola sin datos del cliente al salir ([#107](https://github.com/RestHubApp/resthub-frontend/issues/107)) ([14bdc1a](https://github.com/RestHubApp/resthub-frontend/commit/14bdc1a51ed7a9806beac955ef02faee33919050))
+
+
+### Correcciones
+
+* arreglos de la auditoría del frontend ([#118](https://github.com/RestHubApp/resthub-frontend/issues/118)) ([ac3a5ce](https://github.com/RestHubApp/resthub-frontend/commit/ac3a5ce3baea90bde70c908f30ff7c9880513a4f))
+* aviso de systeminformation, carrera de la cortesía, prueba inestable y nombres accesibles ([#109](https://github.com/RestHubApp/resthub-frontend/issues/109)) ([158f144](https://github.com/RestHubApp/resthub-frontend/commit/158f144c5673e0367b46a4612a5561b3392261a7))
+* **legal:** nombrar a Contabo y Supabase en lugar de Railway ([#126](https://github.com/RestHubApp/resthub-frontend/issues/126)) ([6768a13](https://github.com/RestHubApp/resthub-frontend/commit/6768a13e81ce1678ee4223c8b6e812e746807b85))
+* **pwa:** recargar una vez ante trozos viejos tras un despliegue ([#108](https://github.com/RestHubApp/resthub-frontend/issues/108)) ([dbbad63](https://github.com/RestHubApp/resthub-frontend/commit/dbbad634f338a2c2d60987358aadcc116b1cc347))
+
+
+### Rendimiento
+
+* **iconos:** registro de iconos repartido por pantalla y sin registerSW.js ([#115](https://github.com/RestHubApp/resthub-frontend/issues/115)) ([15d72d4](https://github.com/RestHubApp/resthub-frontend/commit/15d72d4c197f5c7729404d89e4c2eb5d11b60a03))
+* **router:** React Router en modo declarativo para ganar margen bajo la nota A+ ([#122](https://github.com/RestHubApp/resthub-frontend/issues/122)) ([3ccdaa1](https://github.com/RestHubApp/resthub-frontend/commit/3ccdaa178f74569691186789d461da993685615c))
+
+
+### Refactorizaciones
+
+* **auth:** tenantBaseDomain no se exporta (knip) ([64c9b25](https://github.com/RestHubApp/resthub-frontend/commit/64c9b25b0f003cddc70b559ed96b60f177a1e694))
+
 ## [0.4.0](https://github.com/RestHubApp/resthub-frontend/compare/v0.3.0...v0.4.0) (2026-10-20)
 
 
