@@ -36,6 +36,8 @@ minimumReleaseAgeExclude:
 # Avisos de seguridad en dependencias transitivas de las herramientas de
 # desarrollo (eslint, jest, workbox, pact, postcss), que no llegan al navegador.
 overrides:
+  # GHSA-w3gc-668g-rf8f: cross-spawn de eslint, en react-doctor (solo desarrollo).
+  cross-spawn@>=7.0.0 <7.1.1: 7.1.1
   # GHSA-qhr7-859c-m2p7, el de parseCommaParts y GHSA-q2hr-2g5m-vwhr: cada rama
   # mayor a su versión corregida.
   brace-expansion@<1.1.21: 1.1.21
