@@ -12,7 +12,7 @@ import { paths } from './paths'
 const RESERVED_LABELS: readonly string[] = ['app', 'admin', 'api', 'www']
 
 /** El dominio base configurado, en minúsculas; vacío si la función está apagada. */
-export function tenantBaseDomain(): string {
+function tenantBaseDomain(): string {
   return (import.meta.env.VITE_TENANT_BASE_DOMAIN ?? '').trim().toLowerCase()
 }
 
