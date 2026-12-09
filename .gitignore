@@ -34,7 +34,9 @@ dev-dist
 # Salida de Playwright CLI (puede contener credenciales)
 .playwright-cli/
 .playwright/
-.claude
+# Config local de Claude Code; solo se versionan los enlaces a las skills de .agents/skills
+.claude/*
+!.claude/skills/
 .vercel
 .env*
 !.env.example
