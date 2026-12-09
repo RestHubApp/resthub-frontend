@@ -26,7 +26,9 @@ export function HistoryView() {
       <section aria-label="Filtros">
         <HistoryFiltersBar value={filters} onChange={changeFilters} />
       </section>
-      <div className="flex flex-col gap-3">
+      <section aria-labelledby="history-orders" className="flex flex-col gap-3">
+        {/* Sin tarjeta no se ve el título, pero ordena los del detalle desplegado. */}
+        <h2 id="history-orders" className="sr-only">Pedidos</h2>
         <p aria-live="polite" className="m-0 text-sm text-muted-foreground empty:hidden">
           {history.isSuccess ? `${String(total)} en total` : null}
         </p>
@@ -44,7 +46,7 @@ export function HistoryView() {
           />
         )}
         {pages > 1 ? <TablePagination actual={page} total={pages} onChange={setPage} /> : null}
-      </div>
+      </section>
     </div>
   )
 }
