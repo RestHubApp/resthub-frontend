@@ -17,7 +17,12 @@ interface DetailSheetProps {
 }
 
 const WIDE_SCREEN = '(min-width: 1024px)'
-const SIDE_WIDTHS = { md: 'w-full gap-0 sm:max-w-lg', lg: 'w-full gap-0 sm:max-w-lg lg:max-w-3xl' } as const
+// Con `data-[side=right]:`, como el tope de `ui/sheet` (`sm:max-w-sm`): sin él, ese
+// tope tenía más especificidad y toda hoja quedaba en 384 px, también las anchas.
+const SIDE_WIDTHS = {
+  md: 'w-full gap-0 data-[side=right]:sm:max-w-lg',
+  lg: 'w-full gap-0 data-[side=right]:sm:max-w-lg data-[side=right]:lg:max-w-3xl',
+} as const
 
 /**
  * El detalle o la configuración secundaria de algo, junto a la pantalla.

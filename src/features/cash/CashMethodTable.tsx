@@ -16,7 +16,7 @@ export function CashMethodTable({ rows }: CashMethodTableProps) {
 
   return (
     <Table label="Por medio de pago">
-      <caption className="pb-2 text-left text-sm font-medium">Por medio de pago</caption>
+      <caption className="caption-top pb-2 text-left text-sm font-semibold">Por medio de pago</caption>
       <TableHeader>
         <TableRow>
           <TableHead scope="col">Medio</TableHead>

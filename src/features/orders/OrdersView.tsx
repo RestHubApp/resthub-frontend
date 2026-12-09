@@ -34,11 +34,10 @@ export function OrdersView() {
     <div className="flex flex-col gap-5">
       <PageHeader
         title="Pedidos"
-        description="Toca una mesa libre para tomar el pedido, u ocupada para verlo."
         actions={
-          <div className="flex flex-wrap items-center gap-3">
-            <TakeawayDialog />
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <LiveIndicator status={live} />
+            <TakeawayDialog />
           </div>
         }
       />

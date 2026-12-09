@@ -18,11 +18,10 @@ interface OrderActionsProps {
   readonly onCancel: () => void
 }
 
-const WIDE = 'w-full sm:w-auto'
-
 /**
  * Lo que se puede hacer con el pedido ahora: un paso principal, grande,
- * «Agregar platos» y «Más acciones» con el resto.
+ * «Agregar platos» y «Más acciones» con el resto. En el celular el paso va a
+ * lo ancho y los otros dos comparten la fila de abajo, del mismo alto.
  *
  * El paso depende del estado y del permiso: el mesero ve "Marcar servido"
  * cuando esta listo, el encargado ademas "Marcar listo" y "Cobrar".
@@ -50,7 +49,7 @@ export function OrderActions({ order, onCharge, onCancel }: OrderActionsProps) {
         <Button
           type="button"
           size="lg"
-          className={WIDE}
+          className="w-full sm:w-auto"
           disabled={advance.isPending}
           onClick={() => {
             if (step.action === 'charge') {
@@ -66,13 +65,15 @@ export function OrderActions({ order, onCharge, onCancel }: OrderActionsProps) {
       ) : (
         <p className="m-0 rounded-lg bg-muted px-4 py-3 text-sm font-medium">{step?.waiting}</p>
       )}
-      <Button asChild variant="outline" size="lg" className={WIDE}>
-        <Link to={paths.orders.addItems(order.id)}>
-          <Icon glyph={icons.add} size={18} />
-          <span>Agregar platos</span>
-        </Link>
-      </Button>
-      <OrderMoreActions order={order} onCancel={onCancel} />
+      <div className="flex gap-3">
+        <Button asChild variant="outline" size="lg" className="flex-1 sm:flex-none">
+          <Link to={paths.orders.addItems(order.id)}>
+            <Icon glyph={icons.add} size={18} />
+            <span>Agregar platos</span>
+          </Link>
+        </Button>
+        <OrderMoreActions order={order} onCancel={onCancel} />
+      </div>
     </div>
   )
 }

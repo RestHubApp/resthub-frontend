@@ -25,7 +25,7 @@ export function CustomerSheetContent({ customerId, canEdit, onEdit, onClose }: C
   const data = customer.data
 
   return (
-    <SheetContent className="flex w-full flex-col gap-4 overflow-y-auto p-5 sm:max-w-md">
+    <SheetContent className="flex w-full flex-col gap-4 overflow-y-auto p-5 data-[side=right]:sm:max-w-md">
       <SheetHeader className="p-0">
         <SheetTitle>{data?.name ?? 'Cliente'}</SheetTitle>
         <SheetDescription>{data ? contact(data, revealed) : 'Cargando…'}</SheetDescription>

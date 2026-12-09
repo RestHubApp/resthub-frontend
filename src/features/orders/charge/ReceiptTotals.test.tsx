@@ -20,4 +20,10 @@ describe('totales del comprobante de cobro', () => {
     expect(screen.getByText('Propinas')).toBeInTheDocument()
     expect(screen.getByText('Recibido')).toBeInTheDocument()
   })
+
+  it('sin vuelto ni propinas no repite el total que ya está en el aviso', () => {
+    mountScreen(<ReceiptTotals order={buildOrder({ tips: '0.00' })} received="" withTotal={false} />)
+
+    expect(screen.queryByRole('term')).not.toBeInTheDocument()
+  })
 })

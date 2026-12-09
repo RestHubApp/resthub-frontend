@@ -28,7 +28,7 @@ describe('CloseCashForm', () => {
   it('muestra lo esperado y la diferencia mientras se cuenta la caja', async () => {
     const { user } = closeShift()
     expect(screen.getByText('Esperado: S/ 200.00')).toBeInTheDocument()
-    expect(screen.getByText('—')).toBeInTheDocument()
+    expect(screen.getByText('por calcular')).toBeInTheDocument()
 
     const field = screen.getByLabelText(CASH)
     await user.type(field, '196')

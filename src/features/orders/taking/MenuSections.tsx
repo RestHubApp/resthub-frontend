@@ -27,7 +27,7 @@ export function MenuSections({ sections, term, quantities, onAdd, onChange }: Me
           <h2 id={`categoria-${String(section.id)}`} className="m-0 text-base font-semibold">
             {section.name}
           </h2>
-          <ul className="m-0 flex list-none flex-col gap-2 p-0">
+          <ul className="m-0 flex list-none flex-col divide-y divide-border rounded-xl bg-card p-0 ring-1 ring-foreground/10">
             {section.items.map((item) => (
               <DishRow
                 key={item.id}

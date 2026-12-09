@@ -24,7 +24,7 @@ export function DishSheetDeactivate({ item, isPending, onBack, onConfirm }: Dish
         <Button type="button" variant="outline" onClick={onBack}>
           Volver
         </Button>
-        <Button type="button" variant="destructive" disabled={isPending} onClick={onConfirm}>
+        <Button type="button" variant="danger" disabled={isPending} onClick={onConfirm}>
           Desactivar
         </Button>
       </div>

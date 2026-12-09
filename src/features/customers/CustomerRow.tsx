@@ -17,7 +17,7 @@ export function CustomerRow({ customer, onOpen }: CustomerRowProps) {
     <li>
       <button
         type="button"
-        className="flex min-h-14 w-full flex-wrap items-center justify-between gap-2 rounded-lg px-3 py-2 text-left ring-1 ring-input hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+        className="flex min-h-14 w-full flex-wrap items-center justify-between gap-2 rounded-lg px-3 py-2 text-left ring-1 ring-border hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
         onClick={onOpen}
       >
         <span className="flex flex-col">

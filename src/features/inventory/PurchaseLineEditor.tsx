@@ -30,7 +30,7 @@ export function PurchaseLineEditor({ index, line, ingredients, onChange, onRemov
   const { label, costUnit } = lineUnits(unit)
 
   return (
-    <li className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] items-start gap-2 rounded-lg p-2 ring-1 ring-input sm:grid-cols-[1fr_8rem_8rem_auto]">
+    <li className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] items-start gap-2 rounded-lg p-2 ring-1 ring-border sm:grid-cols-[1fr_8rem_8rem_auto]">
       <NativeSelect
         aria-label={`Insumo de la línea ${String(index + 1)}`}
         className="col-span-2 w-full sm:col-span-1"

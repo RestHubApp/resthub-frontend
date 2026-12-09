@@ -24,7 +24,7 @@ export function ChargeReceipt({ order, onClose }: ChargeReceiptProps) {
   return (
     <div className="flex flex-col gap-4">
       <ReceiptBanner order={order} change={change} />
-      <ReceiptTotals order={order} received={received} />
+      <ReceiptTotals order={order} received={received} withTotal={change !== null} />
       {order.payments.length > 1 ? <PaymentsDone order={order} /> : null}
       <InvoicePanel order={order} />
       <Button type="button" onClick={onClose}>

@@ -9,11 +9,14 @@ import { buttonVariants } from '@/components/ui/button'
 import { formatMoney, formatPercent } from '@/services/format'
 import { paths } from '@/services/paths'
 
-const NUMBER = 'tabular-nums'
+// Los números se alinean a la derecha, cabecera incluida: así se comparan de un vistazo.
+const NUMBER = 'text-right tabular-nums'
 
 function margin(cost: DishCost) {
   if (cost.margin === null) {
-    return <StatusBadge label="Sin receta" tone="pending" />
+    // Tenue y no en ámbar: en una carta nueva casi ningún plato tiene receta y
+    // una columna de insignias tapaba los márgenes que sí hay que mirar.
+    return <span className="font-normal text-muted-foreground">Sin receta</span>
   }
   const isLost = Number(cost.margin) < 0
   return <span className={isLost ? 'font-semibold text-destructive' : 'font-semibold'}>{formatMoney(cost.margin)}</span>

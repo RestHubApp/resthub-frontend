@@ -29,7 +29,8 @@ describe('el salón del mesero', () => {
     const occupied = screen.getByRole('link', { name: /Mesa 4/u })
     expect(occupied).toHaveAttribute('href', '/pedidos/8')
     expect(within(occupied).getByText('En cocina')).toBeInTheDocument()
-    expect(within(occupied).getByText(/2 platos · Ana Torres/u)).toBeInTheDocument()
+    expect(within(occupied).getByText('Pedido #31, 2 platos')).toBeInTheDocument()
+    expect(within(occupied).getByText('Ana Torres')).toBeInTheDocument()
   })
 
   it('una mesa con el pedido listo avisa que falta servirlo', async () => {

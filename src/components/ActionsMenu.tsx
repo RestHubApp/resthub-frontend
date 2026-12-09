@@ -26,6 +26,8 @@ interface ActionsMenuProps {
   readonly items: readonly ActionsMenuItem[]
   /** El texto visible junto a los tres puntos; sin él, es solo el icono. */
   readonly text?: string
+  /** Con texto, el alto de los botones de al lado: «lg» junto a botones grandes. */
+  readonly size?: 'default' | 'lg' | undefined
 }
 
 /**
@@ -34,7 +36,7 @@ interface ActionsMenuProps {
  * Deja a la vista una sola acción principal y evita las filas de botones que
  * se recortan en el celular. Las acciones destructivas se separan al final.
  */
-export function ActionsMenu({ label, items, text }: ActionsMenuProps) {
+export function ActionsMenu({ label, items, text, size }: ActionsMenuProps) {
   const regular = items.filter((item) => item.isDestructive !== true)
   const destructive = items.filter((item) => item.isDestructive === true)
   const { choose, onCloseAutoFocus } = useDeferredAction()
@@ -45,7 +47,7 @@ export function ActionsMenu({ label, items, text }: ActionsMenuProps) {
         <Button
           type="button"
           variant="outline"
-          size={text === undefined ? 'icon-sm' : 'default'}
+          size={text === undefined ? 'icon-sm' : (size ?? 'default')}
           aria-label={label}
         >
           <Icon glyph={icons.more} size={18} />

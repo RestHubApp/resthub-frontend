@@ -10,7 +10,7 @@ describe('LiveIndicator', () => {
   it.each([
     ['connecting', 'Conectando…'],
     ['live', 'En vivo'],
-    ['offline', 'Sin conexión · reintentando'],
+    ['offline', 'Sin conexión, reintentando'],
   ] as const)('con el canal %s anuncia «%s»', (status, text) => {
     render(<LiveIndicator status={status} />)
 

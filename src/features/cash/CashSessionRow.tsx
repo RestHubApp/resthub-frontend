@@ -24,7 +24,7 @@ export function CashSessionRow({ session, onOpen }: CashSessionRowProps) {
     <li>
       <button
         type="button"
-        className="flex w-full flex-wrap items-center justify-between gap-2 rounded-lg px-3 py-3 text-left ring-1 ring-input hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+        className="flex w-full flex-wrap items-center justify-between gap-2 rounded-lg px-3 py-3 text-left ring-1 ring-border hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
         onClick={() => {
           onOpen(session.id)
         }}

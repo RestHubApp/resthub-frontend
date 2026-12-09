@@ -91,7 +91,7 @@ export function OrderMoreActions({ order, onCancel }: OrderMoreActionsProps) {
   }
   return (
     <>
-      <ActionsMenu label="Más acciones del pedido" text="Más acciones" items={items} />
+      <ActionsMenu label="Más acciones del pedido" text="Más acciones" size="lg" items={items} />
       <TableMoveDialogs order={order} moves={moves} />
     </>
   )

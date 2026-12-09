@@ -1,6 +1,7 @@
 import { tableName } from '@/api/tables'
 import type { TableState } from '@/api/types'
 import { ActionsMenu, type ActionsMenuItem } from '@/components/ActionsMenu'
+import { ActiveLabel } from '@/components/ActiveLabel'
 import { StatusBadge } from '@/components/StatusBadge'
 import * as icons from '@/components/icons'
 import { useTableStatus } from './useTableStatus'
@@ -46,7 +47,7 @@ export function TableAdminRow(props: TableAdminRowProps) {
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <span className={`text-lg font-semibold break-words ${table.is_active ? '' : 'text-muted-foreground'}`}>{name}</span>
         <span className="flex flex-wrap gap-1.5">
-          <StatusBadge label={table.is_active ? 'Activa' : 'Inactiva'} tone={table.is_active ? 'completed' : undefined} />
+          <ActiveLabel isActive={table.is_active} active="Activa" inactive="Inactiva" />
           {table.active_order === null ? null : (
             <StatusBadge label={`Ocupada · pedido #${String(table.active_order.number)}`} tone="pending" />
           )}

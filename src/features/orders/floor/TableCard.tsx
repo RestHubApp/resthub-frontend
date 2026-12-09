@@ -19,9 +19,10 @@ const BASE =
 /**
  * Una mesa del salon, que es tambien el boton para trabajar en ella.
  *
- * Libre, lleva a tomar el pedido; ocupada, al pedido que tiene. Una mesa con
- * el pedido listo se marca con un borde verde y lo dice: es la que el mesero
- * tiene que atender primero.
+ * Libre, lleva a tomar el pedido; ocupada, al pedido que tiene. La ocupada
+ * pone primero el monto y luego el pedido y quién lo atiende, cada dato en su
+ * línea para que no se corte. Una mesa con el pedido listo se marca con un
+ * borde verde y lo dice: es la que el mesero tiene que atender primero.
  */
 export function TableCard({ table }: TableCardProps) {
   const order = table.active_order
@@ -31,11 +32,11 @@ export function TableCard({ table }: TableCardProps) {
     return (
       <Link
         to={paths.orders.newForTable(table.id)}
-        className={`${BASE} border border-dashed border-input bg-card hover:border-primary hover:bg-secondary/40`}
+        className={`${BASE} border border-border bg-card hover:border-primary/60 hover:bg-secondary/40`}
       >
         <span className="font-heading text-xl font-bold">{name}</span>
-        <span className="mt-auto flex items-center gap-1.5 text-sm font-medium text-success">
-          <Icon glyph={icons.add} size={16} />
+        <span className="mt-auto flex items-center gap-1.5 text-sm text-muted-foreground">
+          <Icon glyph={icons.add} size={16} className="text-primary" />
           Libre
         </span>
       </Link>
@@ -54,19 +55,18 @@ export function TableCard({ table }: TableCardProps) {
           <OrderStatusBadge status={order.status} />
         </span>
       </span>
-      <span className="text-sm font-semibold tabular-nums">
-        #{order.number} · {formatMoney(order.total)}
-      </span>
+      <span className="text-lg leading-tight font-bold tabular-nums">{formatMoney(order.total)}</span>
       {order.status === 'ready' ? (
         <span className="mt-auto flex items-center gap-1.5 text-sm font-semibold text-success">
           <Icon glyph={icons.serve} size={16} />
           Falta servirlo
         </span>
       ) : (
-        <span className="mt-auto truncate text-sm text-foreground/75">
-          {dishCount(order.item_count)} · {order.waiter_name}
+        <span className="mt-auto text-sm">
+          Pedido #{order.number}, {dishCount(order.item_count)}
         </span>
       )}
+      <span className="truncate text-sm text-foreground/75">{order.waiter_name}</span>
     </Link>
   )
 }

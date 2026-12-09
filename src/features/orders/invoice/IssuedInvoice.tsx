@@ -11,7 +11,7 @@ import { ValidInvoice } from './ValidInvoice'
  */
 export function IssuedInvoice({ invoice }: { readonly invoice: Invoice }) {
   return (
-    <div className="flex flex-wrap items-center gap-3 rounded-lg px-4 py-3 text-sm ring-1 ring-input">
+    <div className="flex flex-wrap items-center gap-3 rounded-lg px-4 py-3 text-sm ring-1 ring-border">
       <span className="font-semibold">{invoice.kind_label} {invoice.code}</span>
       {invoice.is_voided ? <InvoiceVoidState invoice={invoice} /> : <ValidInvoice invoice={invoice} />}
       {invoice.is_voided ? <InvoiceDownloads invoice={invoice} /> : null}

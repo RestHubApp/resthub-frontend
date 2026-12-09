@@ -49,8 +49,8 @@ export function CloseCashForm({ session, onClosed }: CloseCashFormProps) {
     >
       <OpenOrdersWarning count={session.open_orders} />
       <CloseCashFields register={register} errors={formState.errors} expected={expected} />
-      <CashDifferenceBar difference={difference} />
-      <div className="flex justify-end">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <CashDifferenceBar difference={difference} />
         <CloseCashButton
           pending={close.isPending}
           expected={expected}

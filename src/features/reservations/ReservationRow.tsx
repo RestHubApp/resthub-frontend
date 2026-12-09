@@ -44,7 +44,7 @@ export function ReservationRow({ reservation, tableLabel, timeZone, canManage, b
   ].filter((data) => data !== '')
 
   return (
-    <li className="flex flex-wrap items-center justify-between gap-3 rounded-lg px-3 py-3 ring-1 ring-input">
+    <li className="flex flex-wrap items-center justify-between gap-3 rounded-lg px-3 py-3 ring-1 ring-border">
       <span className="flex items-start gap-3">
         <span className="min-w-14 text-lg font-bold tabular-nums">{time}</span>
         <span className="flex flex-col gap-1">

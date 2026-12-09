@@ -72,7 +72,7 @@ export function ConfirmDialog({
         {children}
         <AlertDialogFooter>
           <AlertDialogCancel>{cancelLabel}</AlertDialogCancel>
-          <ConfirmAction variant={confirmVariant} disabled={isConfirmDisabled} onConfirm={onConfirm}>
+          <ConfirmAction variant={confirmVariant === 'destructive' ? 'danger' : 'default'} disabled={isConfirmDisabled} onConfirm={onConfirm}>
             {confirmLabel}
           </ConfirmAction>
         </AlertDialogFooter>
