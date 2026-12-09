@@ -6,9 +6,9 @@ import { leavePreview } from './leavePreview'
 import { Icon } from '@/components/Icon'
 import * as icons from '@/components/icons'
 
-// En la franja, blanco sobre su color; en una pantalla, el botón principal de siempre.
+// En la franja, el color del texto de la franja como fondo (blanco en los temas claros, casi negro en los oscuros); en una pantalla, el botón principal de siempre.
 const STYLES = {
-  banner: 'bg-white px-3 text-warning hover:bg-white/90 focus-visible:ring-white/70',
+  banner: 'bg-warning-foreground px-3 text-warning hover:bg-warning-foreground/90 focus-visible:ring-warning-foreground/70',
   page: '',
 } as const
 

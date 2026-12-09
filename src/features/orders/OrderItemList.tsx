@@ -26,7 +26,13 @@ export function OrderItemList({ order, flagFor, size }: OrderItemListProps) {
       <div className="border-t pt-3">
         <RoundGroups order={order} renderItems={renderItems} />
       </div>
-      <ItemNote note={order.notes} flag={flagFor(order.id, null)} label="Nota del pedido" />
+      {/* Del mismo tamaño que los platos: fuera de la lista no hereda el suyo. */}
+      <ItemNote
+        note={order.notes}
+        flag={flagFor(order.id, null)}
+        label="Nota del pedido"
+        className={size === 'large' ? 'text-base' : 'text-sm'}
+      />
     </>
   )
 }
