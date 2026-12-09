@@ -67,7 +67,7 @@ export function FormDialog({
         {...returnFocus}
       >
         <DialogHeader className="gap-1.5 pr-8">
-          <DialogTitle className="text-lg leading-tight font-semibold">{title}</DialogTitle>
+          <DialogTitle>{title}</DialogTitle>
           {description === undefined ? null : <DialogDescription>{description}</DialogDescription>}
         </DialogHeader>
         {hasFailureInThisDialog ? (

@@ -51,7 +51,7 @@ export function DetailSheet({ open, onOpenChange, title, description, size = 'md
         }
       >
         <SheetHeader className="gap-1 px-5 pt-5 pr-12 pb-3">
-          <SheetTitle className="text-lg leading-tight font-semibold">{title}</SheetTitle>
+          <SheetTitle>{title}</SheetTitle>
           {description === undefined ? null : <SheetDescription>{description}</SheetDescription>}
         </SheetHeader>
         <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain px-5 pb-5">

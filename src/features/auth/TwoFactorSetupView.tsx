@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card'
 import { useSession } from '@/store/session'
 import { TwoFactorCard } from './security/TwoFactorCard'
+import { PAGE_TITLE } from '@/components/typography'
 
 /**
  * La administración del sistema no usa la plataforma sin la verificación en dos
@@ -44,7 +45,7 @@ export function TwoFactorSetupView({ account }: { readonly account: PlatformSess
     <main id="contenido" className="flex min-h-dvh items-center justify-center bg-background px-4 py-8">
       <Card className="w-full max-w-lg gap-5 py-6">
         <CardHeader className="gap-2 px-6">
-          <h1 className="m-0 font-heading text-2xl font-bold">Activa la verificación en dos pasos</h1>
+          <h1 className={PAGE_TITLE}>Activa la verificación en dos pasos</h1>
           <p className="m-0 text-muted-foreground">
             {`${account.admin.full_name}, la administración del sistema pide además de la contraseña un código de tu celular. Actívala para seguir.`}
           </p>

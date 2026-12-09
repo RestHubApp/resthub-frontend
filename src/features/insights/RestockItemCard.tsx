@@ -5,6 +5,7 @@ import { Metric } from './Metric'
 import { TrendText } from './TrendText'
 import { UrgencyMeter } from './UrgencyMeter'
 import { formatConfidence, formatDays, formatPercent, formatQuantity } from '@/services/format'
+import { ITEM_TITLE } from '@/components/typography'
 
 interface RestockItemCardProps {
   readonly item: RestockItem
@@ -20,7 +21,7 @@ export function RestockItemCard({ item }: RestockItemCardProps) {
     <li className="flex flex-col gap-3 rounded-xl bg-card p-4 ring-1 ring-foreground/10">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="flex min-w-0 flex-col gap-1">
-          <h2 className="m-0 text-base font-semibold">{item.name}</h2>
+          <h2 className={ITEM_TITLE}>{item.name}</h2>
           <EngineBadge engine={item.engine} fallbackReason={item.fallback_reason} fallbackLabel={item.fallback_label} />
         </div>
         <div className="flex flex-wrap items-center gap-3 text-xs">

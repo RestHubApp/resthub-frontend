@@ -5,6 +5,7 @@ import { StatusBadge, type StatusTone } from '@/components/StatusBadge'
 import { formatDateTime, formatMoney, formatQuantity } from '@/services/format'
 import { useTimeZone } from '@/store/session'
 import { WasteDecisionNote } from './WasteDecisionNote'
+import { ITEM_TITLE } from '@/components/typography'
 
 const TONES: Record<WasteApproval['status'], StatusTone> = {
   pending_approval: 'pending',
@@ -25,7 +26,7 @@ export function WasteApprovalCard({ approval, actions }: WasteApprovalCardProps)
     <li className="flex flex-col gap-3 rounded-xl border bg-card p-4">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="flex min-w-0 flex-col">
-          <h3 className="m-0 text-base font-semibold">{approval.ingredient_name}</h3>
+          <h3 className={ITEM_TITLE}>{approval.ingredient_name}</h3>
           <p className="m-0 text-sm text-muted-foreground">Registrada el {formatDateTime(approval.created_at, timeZone)}</p>
         </div>
         <StatusBadge label={approval.status_label} tone={TONES[approval.status]} />

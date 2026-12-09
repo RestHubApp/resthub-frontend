@@ -1,6 +1,7 @@
 import type { OrderResponse } from '@/api/types'
 import { formatMoney, formatTime } from '@/services/format'
 import { useTimeZone } from '@/store/session'
+import { SUBSECTION_TITLE } from '@/components/typography'
 
 /** Los cobros anulados: tachados, con quién lo hizo y por qué (RFS-25). */
 export function VoidedPayments({ order }: { readonly order: OrderResponse }) {
@@ -9,7 +10,7 @@ export function VoidedPayments({ order }: { readonly order: OrderResponse }) {
 
   return (
     <section aria-label="Cobros anulados" className="flex flex-col gap-1">
-      <h3 className="m-0 text-sm font-medium">Cobros anulados</h3>
+      <h3 className={SUBSECTION_TITLE}>Cobros anulados</h3>
       <ul className="m-0 flex list-none flex-col gap-1 p-0 text-sm">
         {order.voided_payments.map((payment) => (
           <li key={payment.id} className="flex flex-col gap-0.5 rounded-md border border-dashed border-border px-3 py-2">

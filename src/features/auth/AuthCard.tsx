@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 
 import { Card, CardContent, CardDescription, CardHeader } from '@/components/ui/card'
+import { PAGE_TITLE } from '@/components/typography'
 
 interface AuthCardProps {
   readonly title: string
@@ -19,7 +20,7 @@ export function AuthCard({ title, description, children }: AuthCardProps) {
     <div className="mx-auto my-auto w-full max-w-md">
       <Card className="w-full gap-6 py-6">
         <CardHeader className="gap-2 px-6 sm:px-8">
-          <h1 className="m-0 font-heading text-2xl leading-tight font-bold text-foreground sm:text-3xl">
+          <h1 className={PAGE_TITLE}>
             {title}
           </h1>
           {description === undefined ? null : (

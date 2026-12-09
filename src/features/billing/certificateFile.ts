@@ -1,10 +1,12 @@
+import { z } from 'zod'
+
 /** El tope del backend: un .pfx de SUNAT pesa unos pocos KB. */
 const MAX_CERTIFICATE_BYTES = 64 * 1024
 
 export const CERTIFICATE_EXTENSIONS = ['.pfx', '.p12', '.pem'] as const
 
 /** Lo que impide subir el archivo, o `null` si sirve. Se revisa antes de leerlo y enviarlo. */
-export function certificateFileProblem(file: File | undefined): string | null {
+function certificateFileProblem(file: File | undefined): string | null {
   if (file === undefined) {
     return 'Elige el archivo del certificado.'
   }
@@ -20,6 +22,18 @@ export function certificateFileProblem(file: File | undefined): string | null {
   }
   return null
 }
+
+/** Lo que pide el formulario del certificado: el archivo revisado y su contraseña. */
+export const certificateSchema = z.object({
+  file: z.custom<FileList>((value) => value instanceof FileList).superRefine((files, context) => {
+    const problem = certificateFileProblem(files[0])
+    if (problem !== null) {
+      context.addIssue({ code: 'custom', message: problem })
+    }
+  }),
+  password: z.string().max(100, 'Usa como máximo 100 caracteres'),
+})
+export type CertificateValues = z.infer<typeof certificateSchema>
 
 /** El contenido del archivo en base64, leído en el navegador: no pasa por ningún otro lado. */
 export function readAsBase64(file: File): Promise<string> {

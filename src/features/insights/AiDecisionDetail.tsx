@@ -1,4 +1,5 @@
 import type { AiDecision } from '@/api/types'
+import { SUBSECTION_TITLE } from '@/components/typography'
 
 interface AiDecisionDetailProps {
   readonly decision: AiDecision
@@ -12,11 +13,11 @@ export function AiDecisionDetail({ decision }: AiDecisionDetailProps) {
   return (
     <div className="grid gap-4 lg:grid-cols-2">
       <section className="flex min-w-0 flex-col gap-2">
-        <h3 className="m-0 text-sm font-semibold">Estado de entrada</h3>
+        <h3 className={SUBSECTION_TITLE}>Estado de entrada</h3>
         <pre className={JSON_BLOCK}>{JSON.stringify(decision.input_state, null, 2)}</pre>
       </section>
       <section className="flex min-w-0 flex-col gap-2">
-        <h3 className="m-0 text-sm font-semibold">Salida</h3>
+        <h3 className={SUBSECTION_TITLE}>Salida</h3>
         <pre className={JSON_BLOCK}>{JSON.stringify(decision.output, null, 2)}</pre>
         {decision.model === null ? null : (
           <p className="m-0 text-xs text-muted-foreground">Modelo: {decision.model}</p>

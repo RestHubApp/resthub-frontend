@@ -1,5 +1,4 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { z } from 'zod'
 
 import type { BillingSettings } from '@/api/types'
 import { FormMessage } from '@/components/FormMessage'
@@ -8,20 +7,10 @@ import { onSubmit } from '@/hooks/formSubmit'
 import { useAppForm } from '@/hooks/useAppForm'
 import { billingErrorMessage } from '@/services/billingErrors'
 import { CertificateFields } from './CertificateFields'
-import { certificateFileProblem } from './certificateFile'
+import { certificateSchema, type CertificateValues } from './certificateFile'
 import { CertificateStatus } from './CertificateStatus'
 import { useCertificateUpload } from './useCertificateUpload'
-
-const schema = z.object({
-  file: z.custom<FileList>((value) => value instanceof FileList).superRefine((files, context) => {
-    const problem = certificateFileProblem(files[0])
-    if (problem !== null) {
-      context.addIssue({ code: 'custom', message: problem })
-    }
-  }),
-  password: z.string().max(100, 'Usa como máximo 100 caracteres'),
-})
-type Values = z.infer<typeof schema>
+import { ITEM_TITLE } from '@/components/typography'
 
 interface CertificateFormProps {
   readonly settings: BillingSettings
@@ -34,8 +23,8 @@ interface CertificateFormProps {
  * contraseña solo sirve para abrirlo y el servidor no la guarda.
  */
 export function CertificateForm({ settings, now }: CertificateFormProps) {
-  const { register, handleSubmit, formState, reset } = useAppForm<Values>({
-    resolver: zodResolver(schema),
+  const { register, handleSubmit, formState, reset } = useAppForm<CertificateValues>({
+    resolver: zodResolver(certificateSchema),
     defaultValues: { password: '' },
   })
   const upload = useCertificateUpload(() => {
@@ -47,7 +36,7 @@ export function CertificateForm({ settings, now }: CertificateFormProps) {
       const [chosen] = file
       if (chosen !== undefined) upload.mutate({ file: chosen, password })
     }))}>
-      <h3 id="certificado-titulo" className="m-0 text-base font-semibold">Certificado digital</h3>
+      <h3 id="certificado-titulo" className={ITEM_TITLE}>Certificado digital</h3>
       <CertificateStatus settings={settings} now={now} />
       <CertificateFields
         hasCertificate={settings.has_certificate}

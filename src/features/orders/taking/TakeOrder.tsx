@@ -7,6 +7,7 @@ import { backPath, draftKey, type OrderTarget } from './orderTarget'
 import { useDraftActions, useDraftLines } from './useOrderDraft'
 import { TakeOrderCart } from './TakeOrderCart'
 import { useSubmitDraft } from './useSubmitDraft'
+import { PAGE_TITLE } from '@/components/typography'
 
 interface TakeOrderProps {
   readonly target: OrderTarget
@@ -35,7 +36,7 @@ export function TakeOrder({ target, title, description, notice }: TakeOrderProps
     <div className="flex flex-col gap-5 pb-20 lg:pb-24">
       <header className="flex flex-col gap-1">
         <BackLink to={backPath(target)} />
-        <h1 className="m-0 font-heading text-2xl leading-tight font-bold text-foreground sm:text-3xl">
+        <h1 className={PAGE_TITLE}>
           {title}
         </h1>
         <p className="m-0 text-muted-foreground">{description}</p>

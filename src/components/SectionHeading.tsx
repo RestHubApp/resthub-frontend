@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { SECTION_TITLE } from './typography'
 
 interface SectionHeadingProps {
   readonly children: ReactNode
@@ -12,7 +13,7 @@ export function SectionHeading({ children, as = 'h2', description }: SectionHead
   const Heading = as
   return (
     <div className="flex flex-col gap-1">
-      <Heading className="m-0 font-heading text-lg leading-snug font-semibold text-foreground">
+      <Heading className={SECTION_TITLE}>
         {children}
       </Heading>
       {description === undefined ? null : (

@@ -6,6 +6,7 @@ import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card'
 import { useSignOut } from '@/features/shell/useSignOut'
 import { PasswordUnlockForm } from './PasswordUnlockForm'
 import { PinUnlockForm } from './PinUnlockForm'
+import { PAGE_TITLE } from '@/components/typography'
 
 /**
  * La sesión bloqueada por inactividad (RFS-29).
@@ -24,7 +25,7 @@ export function LockScreen({ account }: { readonly account: StaffSession }) {
     <main id="contenido" className="flex min-h-dvh items-center justify-center bg-background px-4 py-8">
       <Card className="w-full max-w-sm gap-5 py-6">
         <CardHeader className="gap-2 px-6">
-          <h1 className="m-0 font-heading text-2xl font-bold">Sesión bloqueada</h1>
+          <h1 className={PAGE_TITLE}>Sesión bloqueada</h1>
           <p className="m-0 text-muted-foreground">
             {`${account.user.full_name}, la sesión se bloqueó por inactividad. Desbloquéala para seguir donde estabas.`}
           </p>

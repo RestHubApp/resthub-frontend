@@ -1,6 +1,7 @@
 import type { OrderResponse } from '@/api/types'
 import type { FlagFor } from '@/features/orders/noteFlags'
 import { BoardCard } from './BoardCard'
+import { ITEM_TITLE } from '@/components/typography'
 
 interface BoardColumnProps {
   readonly title: string
@@ -21,7 +22,7 @@ export function BoardColumn({ title, orders, now, flagFor, onCharge, onCancel }:
       aria-label={`${title}: ${String(orders.length)}`}
       className={`min-w-0 flex-col gap-3 rounded-2xl bg-muted/60 p-3 ${orders.length === 0 ? 'hidden md:flex' : 'flex'}`}
     >
-      <h2 className="m-0 flex items-center justify-between px-1 text-base font-semibold">
+      <h2 className={`${ITEM_TITLE} flex items-center justify-between px-1`}>
         <span>{title}</span>
         <span className="rounded-full bg-card px-2.5 py-0.5 text-sm tabular-nums ring-1 ring-foreground/10">{orders.length}</span>
       </h2>

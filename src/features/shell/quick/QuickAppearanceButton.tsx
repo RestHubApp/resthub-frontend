@@ -40,7 +40,7 @@ export function QuickAppearanceButton({ variant }: QuickAppearanceButtonProps) {
         side={isWide ? 'right' : 'bottom'}
         className="gap-4 px-4 pt-5 pb-[max(1rem,env(safe-area-inset-bottom))] max-lg:rounded-t-2xl lg:max-w-xs"
       >
-        <SheetTitle className="m-0 font-heading text-lg font-semibold">{LABEL}</SheetTitle>
+        <SheetTitle>{LABEL}</SheetTitle>
         <SheetDescription className="sr-only">Modo, tamaño del texto y alto contraste. Los cambios se ven al instante.</SheetDescription>
         <QuickAppearancePanel
           onNavigate={() => {

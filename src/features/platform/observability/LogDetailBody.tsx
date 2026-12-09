@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import type { ObsLogDetail } from '@/api/types'
 import { type ObsFilters, requestsOf } from './obsFilters'
 import { prettyFields } from './obsLabels'
+import { SUBSECTION_TITLE } from '@/components/typography'
 
 const BLOCK =
   'm-0 max-h-80 overflow-auto rounded-lg bg-card p-3 font-mono text-xs leading-relaxed ring-1 ring-foreground/10 outline-none focus-visible:ring-3 focus-visible:ring-ring/50'
@@ -29,7 +30,7 @@ export function LogDetailBody({ entry, filters }: LogDetailBodyProps) {
         <span className="text-muted-foreground">Logger:</span> <code>{entry.logger}</code>
       </p>
       <section className="flex min-w-0 flex-col gap-2">
-        <h3 className="m-0 text-sm font-semibold">Campos</h3>
+        <h3 className={SUBSECTION_TITLE}>Campos</h3>
         {fields === null ? (
           <p className="m-0 text-sm text-muted-foreground">El evento no trae campos.</p>
         ) : (
@@ -40,7 +41,7 @@ export function LogDetailBody({ entry, filters }: LogDetailBodyProps) {
       </section>
       {entry.traceback === null ? null : (
         <section className="flex min-w-0 flex-col gap-2">
-          <h3 className="m-0 text-sm font-semibold">Traceback</h3>
+          <h3 className={SUBSECTION_TITLE}>Traceback</h3>
           <pre tabIndex={0} role="region" aria-label="Traceback" className={`${BLOCK} whitespace-pre`}>
             {entry.traceback}
           </pre>

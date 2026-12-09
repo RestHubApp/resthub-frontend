@@ -3,6 +3,7 @@ import { formatMoney, formatTime, toCents } from '@/services/format'
 import { useTimeZone } from '@/store/session'
 import { VoidPaymentButton } from './VoidPaymentButton'
 import { VoidedPayments } from './VoidedPayments'
+import { SUBSECTION_TITLE } from '@/components/typography'
 
 interface PaymentsDoneProps {
   readonly order: OrderResponse
@@ -21,7 +22,7 @@ export function PaymentsDone({ order, canVoid = false }: PaymentsDoneProps) {
     <div className="flex flex-col gap-3">
       {order.payments.length > 0 ? (
         <section aria-label="Pagos registrados" className="flex flex-col gap-1">
-          <h3 className="m-0 text-sm font-medium">Pagos registrados</h3>
+          <h3 className={SUBSECTION_TITLE}>Pagos registrados</h3>
           <ul className="m-0 flex list-none flex-col gap-1 p-0 text-sm">
             {order.payments.map((payment) => (
               <li key={payment.id} className="flex flex-wrap items-center justify-between gap-2 rounded-md bg-muted px-3 py-2">

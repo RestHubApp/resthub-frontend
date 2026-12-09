@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import type { Customer } from '@/api/types'
 import { formatDateTime, formatMoney } from '@/services/format'
 import { paths } from '@/services/paths'
+import { SUBSECTION_TITLE } from '@/components/typography'
 
 // El tipo de pedido con el mismo nombre que usan el tablero y el historial.
 // El API manda el tipo como texto libre: uno que no está en la lista se muestra tal cual.
@@ -21,7 +22,7 @@ interface CustomerRecentOrdersProps {
 export function CustomerRecentOrders({ orders, timeZone }: CustomerRecentOrdersProps) {
   return (
     <>
-      <h3 className="m-0 text-sm font-semibold">Últimos pedidos</h3>
+      <h3 className={SUBSECTION_TITLE}>Últimos pedidos</h3>
       {orders.length === 0 ? <p className="m-0 text-sm text-muted-foreground">Todavía no pidió.</p> : null}
       <ul className="m-0 flex list-none flex-col gap-1 p-0">
         {orders.map((order) => (

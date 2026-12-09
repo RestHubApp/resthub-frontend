@@ -43,7 +43,7 @@ export function CartSheet({
         side="bottom"
         className="mx-auto max-h-[90dvh] w-full max-w-2xl gap-4 overflow-y-auto rounded-t-2xl px-4 pt-5 pb-0"
       >
-        <SheetTitle className="m-0 pr-10 font-heading text-lg font-semibold">{title}</SheetTitle>
+        <SheetTitle className="pr-10">{title}</SheetTitle>
         <SheetDescription className="m-0">
           Revisa las cantidades y anota lo que la cocina tiene que saber.
         </SheetDescription>
