@@ -2,6 +2,8 @@ import { useQuery } from '@tanstack/react-query'
 import { useDeferredValue, useState } from 'react'
 
 import { customerSearchQuery } from '@/api/customers'
+import { Icon } from '@/components/Icon'
+import * as icons from '@/components/icons'
 import { SectionCard } from '@/components/SectionCard'
 import { Input } from '@/components/ui/input'
 import { CustomerListStatus } from './CustomerListStatus'
@@ -25,16 +27,19 @@ export function CustomerList({ onOpen }: CustomerListProps) {
 
   return (
     <SectionCard title={customers.data ? howMany(customers.data.total) : 'Clientes'}>
-      <Input
-        type="search"
-        aria-label="Buscar por nombre o teléfono"
-        placeholder="Buscar por nombre o teléfono"
-        className="mb-3"
-        value={text}
-        onChange={(event) => {
-          setText(event.target.value)
-        }}
-      />
+      <div className="relative">
+        <Icon glyph={icons.search} size={16} className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted-foreground" />
+        <Input
+          type="search"
+          aria-label="Buscar por nombre o teléfono"
+          placeholder="Buscar por nombre o teléfono"
+          className="pl-9"
+          value={text}
+          onChange={(event) => {
+            setText(event.target.value)
+          }}
+        />
+      </div>
       <CustomerListStatus
         isPending={customers.isPending}
         isError={customers.isError}
@@ -45,7 +50,7 @@ export function CustomerList({ onOpen }: CustomerListProps) {
           void customers.refetch()
         }}
       />
-      <ul className="m-0 flex list-none flex-col gap-1 p-0">
+      <ul className="-mx-3 my-0 flex list-none flex-col divide-y divide-border p-0">
         {list.map((customer) => (
           <CustomerRow key={customer.id} customer={customer} onOpen={() => {
             onOpen(customer.id)

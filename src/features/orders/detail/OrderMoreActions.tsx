@@ -69,8 +69,8 @@ function entriesOf(options: EntriesOptions): ActionsMenuItem[] {
  * «Más acciones» de un pedido: cambiar de mesa, unir mesas, imprimir la
  * comanda o la cuenta y, al final y en rojo, cancelar el pedido.
  *
- * Deja a la vista una sola acción principal y «Agregar platos»; lo demás se
- * usa de vez en cuando y no necesita el mismo peso.
+ * Deja a la vista una sola acción principal; «Agregar platos» va con la
+ * lista y lo demás se usa de vez en cuando y no necesita el mismo peso.
  */
 export function OrderMoreActions({ order, onCancel }: OrderMoreActionsProps) {
   const moves = useTableMoves(order)

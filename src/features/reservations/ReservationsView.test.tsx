@@ -11,6 +11,8 @@ const STATUS = '/reservations/21/status'
 const DAY = '2026-09-25'
 const LIST = '/reservations'
 const FAMILY = 'Familia Huamán'
+const MENU = { name: `Más acciones de la reserva de ${FAMILY}` }
+const CANCEL_RESERVATION = { name: 'Cancelar la reserva' }
 
 function open(reservations: Reservation[] = [reservation()], permissions?: Parameters<typeof signInAs>[0]) {
   const api = server()
@@ -27,13 +29,15 @@ describe('ReservationsView: el día', () => {
     open()
     expect(await screen.findByText(FAMILY)).toBeInTheDocument()
     expect(screen.getByText('8:00 p. m.')).toBeInTheDocument()
-    expect(screen.getByText('4 personas · Mesa 2 · 912345678 · Cumpleaños')).toBeInTheDocument()
+    expect(screen.getByText('4 personas, Mesa 2')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: '912345678' })).toHaveAttribute('href', 'tel:912345678')
+    expect(screen.getByText('Cumpleaños')).toBeInTheDocument()
     expect(screen.getByText('Reservada')).toBeInTheDocument()
   })
 
   it('una reserva sin mesa lo dice; el mesero no ve acciones ni puede crear', async () => {
     open([reservation({ table_id: null, phone: '', notes: '' })], PERMISSIONS_WAITER)
-    expect(await screen.findByText('4 personas · sin mesa')).toBeInTheDocument()
+    expect(await screen.findByText('4 personas, sin mesa')).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Llegaron' })).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Nueva reserva' })).not.toBeInTheDocument()
   })
@@ -51,7 +55,8 @@ describe('ReservationsView: el día', () => {
   it('una reserva que ya llegó no ofrece acciones', async () => {
     open([reservation({ status: 'seated', status_label: 'Llegaron' })])
     expect(await screen.findByText(FAMILY)).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: 'Editar' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Llegaron' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', MENU)).not.toBeInTheDocument()
   })
 
   it('si la lista falla muestra el error', async () => {
@@ -77,26 +82,29 @@ describe('ReservationsView: estado', () => {
     const { api, user } = open()
     api.on('post', STATUS, new ErrorResponse(409, 'La reserva ya se canceló'))
 
-    await user.click(await screen.findByRole('button', { name: 'No vinieron' }))
+    await user.click(await screen.findByRole('button', MENU))
+    await user.click(await screen.findByRole('menuitem', { name: 'No vinieron' }))
     await user.click(within(await screen.findByRole('alertdialog')).getByRole('button', { name: 'No vinieron' }))
 
     expect(await screen.findByText('La reserva ya se canceló')).toBeInTheDocument()
     expect(api.calls('post', STATUS)[0]?.params).toEqual({ value: 'no_show' })
   })
 
-  it('«Cancelar» pide confirmación antes de cambiar el estado', async () => {
+  it('«Cancelar la reserva», desde «⋯», pide confirmación antes de cambiar el estado', async () => {
     const { api, user } = open()
     api.on('post', STATUS, reservation({ status: 'cancelled', status_label: 'Cancelada' }))
 
-    await user.click(await screen.findByRole('button', { name: 'Cancelar' }))
+    await user.click(await screen.findByRole('button', MENU))
+    await user.click(await screen.findByRole('menuitem', CANCEL_RESERVATION))
     const dialog = await screen.findByRole('alertdialog', { name: `¿Cancelar la reserva de ${FAMILY} a las 8:00 p. m.?` })
     expect(api.calls('post', STATUS)).toHaveLength(0)
 
     await user.click(within(dialog).getByRole('button', { name: 'Volver' }))
     expect(api.calls('post', STATUS)).toHaveLength(0)
 
-    await user.click(screen.getByRole('button', { name: 'Cancelar' }))
-    await user.click(within(await screen.findByRole('alertdialog')).getByRole('button', { name: 'Cancelar la reserva' }))
+    await user.click(screen.getByRole('button', MENU))
+    await user.click(await screen.findByRole('menuitem', CANCEL_RESERVATION))
+    await user.click(within(await screen.findByRole('alertdialog')).getByRole('button', CANCEL_RESERVATION))
 
     await waitFor(() => {
       expect(api.calls('post', STATUS)).toHaveLength(1)

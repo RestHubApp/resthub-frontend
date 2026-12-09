@@ -35,7 +35,7 @@ test('GES-21 el encargado da de alta un cliente, lo busca, ve en su ficha que es
   covers(
     'ruta:/clientes',
     'dialogo:customers/CustomerDialog',
-    'hoja:customers/CustomerSheet',
+    'hoja:customers/CustomerSheetContent',
     'funcion:clientes.crear',
     'funcion:clientes.consentimiento',
     'funcion:clientes.telefono-repetido',
@@ -90,7 +90,8 @@ test('GES-21 el encargado da de alta un cliente, lo busca, ve en su ficha que es
   }
   await page.reload()
   await expect(row).toContainText('Frecuente')
-  await expect(row).toContainText(/3 visitas · S\/\s*24\.00/u)
+  await expect(row).toContainText('3 visitas')
+  await expect(row).toContainText(/S\/\s*24\.00/u)
 
   const search = page.getByRole('searchbox', { name: 'Buscar por nombre o teléfono' })
   await search.fill('999')
