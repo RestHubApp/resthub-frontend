@@ -47,6 +47,7 @@ export function ReservationActions({ name, who, busy, onEdit, onStatus }: Reserv
       </Button>
       <ActionsMenu
         label={`Más acciones de la reserva de ${name}`}
+        size="default"
         items={[
           { label: 'Editar', icon: icons.edit, onSelect: onEdit },
           { label: 'No vinieron', icon: icons.cancel, isDisabled: busy, onSelect: () => { ask('no_show') } },

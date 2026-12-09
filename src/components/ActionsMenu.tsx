@@ -26,8 +26,19 @@ interface ActionsMenuProps {
   readonly items: readonly ActionsMenuItem[]
   /** El texto visible junto a los tres puntos; sin él, es solo el icono. */
   readonly text?: string
-  /** Con texto, el alto de los botones de al lado: «lg» junto a botones grandes. */
+  /**
+   * El alto de los botones de al lado, para que el «⋯» no quede más bajo que
+   * ellos. Sin él, el botón es el compacto de las filas.
+   */
   readonly size?: 'default' | 'lg' | undefined
+}
+
+const ICON_SIZES = { default: 'icon', lg: 'icon-lg' } as const
+
+/** El tamaño del botón: con texto, el de los botones de al lado; sin texto, cuadrado. */
+function triggerSize(text: string | undefined, size: ActionsMenuProps['size']) {
+  if (text !== undefined) return size ?? 'default'
+  return size === undefined ? 'icon-sm' : ICON_SIZES[size]
 }
 
 /**
@@ -47,7 +58,7 @@ export function ActionsMenu({ label, items, text, size }: ActionsMenuProps) {
         <Button
           type="button"
           variant="outline"
-          size={text === undefined ? 'icon-sm' : (size ?? 'default')}
+          size={triggerSize(text, size)}
           aria-label={label}
         >
           <Icon glyph={icons.more} size={18} />
