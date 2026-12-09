@@ -113,9 +113,9 @@ test('VIS-07 las reservas y los clientes con sus ventanas', async ({ page, local
     'dialogo:reservations/ReservationDialog',
     'ruta:/clientes',
     'dialogo:customers/CustomerDialog',
-    'hoja:customers/CustomerSheet',
+    'hoja:customers/CustomerSheetContent',
     'confirmacion:customers/CustomerRights',
-    'confirmacion:reservations/ReservationStatusButton',
+    'confirmacion:reservations/ReservationActions',
   )
   // Un día fijo y lejano: una reserva de hoy a las 20:00 ya pasó si la prueba
   // corre de noche, y con «mañana» el día que muestra la pantalla («martes 21»,
@@ -145,7 +145,8 @@ test('VIS-07 las reservas y los clientes con sus ventanas', async ({ page, local
   await expect(page.getByText('Lucía Paredes')).toBeVisible()
   await capture(page, 'reservas', { mask: [page.getByLabel('Día')] })
 
-  await page.getByRole('listitem').filter({ hasText: 'Lucía Paredes' }).getByRole('button', { name: 'Cancelar' }).click()
+  await page.getByRole('button', { name: 'Más acciones de la reserva de Lucía Paredes' }).click()
+  await page.getByRole('menuitem', { name: 'Cancelar la reserva' }).click()
   const cancelReservation = page.getByRole('alertdialog', { name: /^¿Cancelar la reserva de Lucía Paredes/u })
   await captureWindow(cancelReservation, 'confirmacion-cancelar-reserva')
   await cancelReservation.getByRole('button', { name: 'Volver' }).click()

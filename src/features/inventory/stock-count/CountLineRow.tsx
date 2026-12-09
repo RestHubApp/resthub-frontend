@@ -3,6 +3,7 @@ import { packageName } from '@/features/inventory/packaging'
 import { CountedBadge } from './CountedBadge'
 import { unitOf } from './countEntry'
 import { CountLineForm } from './CountLineForm'
+import { ITEM_TITLE } from '@/components/typography'
 
 interface CountLineRowProps {
   readonly countId: number
@@ -22,7 +23,7 @@ export function CountLineRow({ countId, line, canEdit }: CountLineRowProps) {
     <li className="flex flex-col gap-3 rounded-xl border bg-card p-4">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="flex min-w-0 flex-col">
-          <h3 className="m-0 text-base font-semibold">{line.ingredient_name}</h3>
+          <h3 className={ITEM_TITLE}>{line.ingredient_name}</h3>
           {line.packaging === null ? null : (
             <p className="m-0 text-sm text-muted-foreground">{packageName(line.packaging, unitOf(line))}</p>
           )}

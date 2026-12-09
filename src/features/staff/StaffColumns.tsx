@@ -1,6 +1,6 @@
 import type { StaffResponse } from '@/api/types'
+import { ActiveLabel } from '@/components/ActiveLabel'
 import type { DataColumn } from '@/components/DataTable'
-import { StatusBadge } from '@/components/StatusBadge'
 import { DeactivationNote } from './DeactivationNote'
 import { StaffRowActions } from './StaffRowActions'
 
@@ -41,10 +41,7 @@ export function staffColumns({ ownId, canManage, nameOf }: StaffColumnsOptions):
       header: 'Estado',
       className: ONLY_WIDE,
       cell: (account) => (
-        <StatusBadge
-          label={account.is_active ? 'Activa' : 'Inactiva'}
-          tone={account.is_active ? 'completed' : undefined}
-        />
+        <ActiveLabel isActive={account.is_active} active="Activa" inactive="Inactiva" />
       ),
     },
     {

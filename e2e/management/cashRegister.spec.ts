@@ -66,7 +66,7 @@ test('GES-01 el encargado abre la caja, ve el efectivo esperado, la cierra con e
   const cash = page.getByLabel('Efectivo contado')
   await expect(page.getByText(/Esperado: S\/\s*185\.00/u)).toBeVisible()
   const difference = page.getByText('Diferencia', { exact: true }).locator('xpath=..')
-  await expect(difference).toContainText('—')
+  await expect(difference).toContainText('por calcular')
   await cash.fill('190')
   await expect(difference).toContainText(/Sobran S\/\s*5\.00/u)
   await cash.fill('185')

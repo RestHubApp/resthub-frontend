@@ -3,6 +3,7 @@ import { ErrorMessage } from '@/components/ErrorMessage'
 import { ConfirmDialog } from '@/components/ConfirmDialog'
 import { Button } from '@/components/ui/button'
 import { useCustomerRights } from './useCustomerRights'
+import { SUBSECTION_TITLE } from '@/components/typography'
 
 interface CustomerRightsProps {
   readonly customer: Customer
@@ -23,7 +24,7 @@ export function CustomerRights({ customer, onErased }: CustomerRightsProps) {
 
   return (
     <section aria-labelledby="derechos-titulo" className="flex flex-col gap-2 border-t pt-4">
-      <h3 id="derechos-titulo" className="m-0 text-sm font-semibold">Sus datos personales</h3>
+      <h3 id="derechos-titulo" className={SUBSECTION_TITLE}>Sus datos personales</h3>
       <p className="m-0 text-sm text-muted-foreground">
         Si el cliente lo pide, descarga lo que se guarda de él o bórralo (Ley N.º 29733).
       </p>

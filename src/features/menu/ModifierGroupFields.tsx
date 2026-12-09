@@ -18,7 +18,7 @@ interface ModifierGroupFieldsProps {
 /** Un grupo de opciones del plato: nombre, máximo, obligatorio y la lista de opciones. */
 export function ModifierGroupFields({ id, group, onChange, onRemove }: ModifierGroupFieldsProps) {
   return (
-    <div className="flex flex-col gap-2 rounded-lg p-3 ring-1 ring-input">
+    <div className="flex flex-col gap-2 rounded-lg p-3 ring-1 ring-border">
       <div className="flex flex-wrap items-end gap-3">
         <div className="flex min-w-40 flex-1 flex-col gap-1.5">
           <Label htmlFor={`${id}-nombre`}>Grupo</Label>

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 
 import type { PlatformOwner } from '@/api/types'
+import { ActiveLabel } from '@/components/ActiveLabel'
 import { FormDialog } from '@/components/FormDialog'
 import { Icon } from '@/components/Icon'
 import * as icons from '@/components/icons'
@@ -28,7 +29,7 @@ export function OwnerRow({ restaurantId, owner }: OwnerRowProps) {
       </span>
       <span className="flex flex-wrap items-center gap-2">
         {owner.must_change_password ? <StatusBadge label="Contraseña temporal" tone="pending" /> : null}
-        <StatusBadge label={owner.is_active ? 'Activa' : 'Inactiva'} tone={owner.is_active ? 'completed' : undefined} />
+        <ActiveLabel isActive={owner.is_active} active="Activa" inactive="Inactiva" />
         <Button type="button" size="sm" variant="outline" aria-label={`Restablecer la contraseña de ${owner.full_name}`} onClick={() => { setIsResetting(true) }}>
           <Icon glyph={icons.key} size={14} />
           <span>Contraseña</span>

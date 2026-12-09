@@ -22,8 +22,11 @@ export function CashSummaryView({ session, summary }: CashSummaryViewProps) {
         <CashTile label="Propinas" value={formatMoney(summary.tips)} />
         <CashTile label="Efectivo esperado" value={formatMoney(session.expected_cash ?? summary.expected_cash)} strong />
       </dl>
-      <CashMethodTable rows={summary.by_method} />
-      <CashWaiterTable rows={summary.by_waiter} />
+      {/* Lado a lado en la laptop: dos tablas cortas a lo ancho dejaban cada número lejos de su fila. */}
+      <div className="grid gap-6 lg:grid-cols-2">
+        <CashMethodTable rows={summary.by_method} />
+        <CashWaiterTable rows={summary.by_waiter} />
+      </div>
       {toCents(summary.discounts) + toCents(summary.courtesies) > 0 ? (
         <p className="m-0 text-sm text-muted-foreground">
           Descuentos: {formatMoney(summary.discounts)} en {formatInteger(summary.discounted_orders)}{' '}

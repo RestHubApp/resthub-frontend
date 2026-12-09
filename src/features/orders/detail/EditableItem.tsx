@@ -43,16 +43,19 @@ export function EditableItem({ orderId, item, flag }: EditableItemProps) {
           }}
         />
       </div>
-      <ItemNote note={item.notes} flag={flag} />
-      <ItemNoteEditor
-        item={item}
-        isEditing={isEditing}
-        isPending={change.isPending}
-        onEditingChange={setIsEditing}
-        onSave={(notes) => {
-          change.mutate({ notes })
-        }}
-      />
+      {/* La nota y su botón en una fila: el botón no repite la nota debajo. */}
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+        <ItemNote note={item.notes} flag={flag} className="text-sm" />
+        <ItemNoteEditor
+          item={item}
+          isEditing={isEditing}
+          isPending={change.isPending}
+          onEditingChange={setIsEditing}
+          onSave={(notes) => {
+            change.mutate({ notes })
+          }}
+        />
+      </div>
     </li>
   )
 }

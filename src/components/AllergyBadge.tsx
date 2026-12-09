@@ -36,7 +36,7 @@ export function AllergyBadge({ flag, className, withNote = true }: AllergyBadgeP
   return (
     <span
       title={tooltip(flag)}
-      className={`inline-flex shrink-0 items-center gap-1 rounded-full bg-destructive px-2 py-0.5 text-xs font-semibold text-white dark:text-background ${className ?? ''}`}
+      className={`inline-flex shrink-0 items-center gap-1 rounded-full bg-destructive px-2 py-0.5 text-xs font-semibold text-destructive-foreground ${className ?? ''}`}
     >
       <Icon glyph={icons.allergic} size={14} />
       Alergia

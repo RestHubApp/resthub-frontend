@@ -10,17 +10,15 @@ import { useCan } from '@/store/session'
 import { CashCurrentSections } from './CashCurrentSections'
 import { CashHistory } from './CashHistory'
 import { DiscountLimitForm } from './DiscountLimitForm'
-import { useCashRefresh } from './useCashRefresh'
 
 /**
  * La caja del local: abrir el turno, ver cómo va y cerrarlo con el arqueo.
  *
- * El arqueo en curso se actualiza solo: cada cobro de un mesero avisa por el
- * canal de pedidos, y abrir o cerrar la caja, por el de caja.
+ * El arqueo en curso se actualiza solo: el canal de avisos del armazón
+ * (`store/liveTopics`) relee la caja con cada cobro y al abrirla o cerrarla.
  */
 export function CashView() {
   const cashRegister = useQuery(currentCashQuery)
-  const refresh = useCashRefresh()
   // El tope se guarda en el restaurante: solo lo ve quien puede cambiarlo.
   const canEditRestaurant = useCan(PERMISSION.restaurantManage)
 
@@ -32,7 +30,7 @@ export function CashView() {
       />
       {cashRegister.isPending ? <ListSkeleton label="Cargando la caja…" count={3} itemClassName="h-16 rounded-lg" /> : null}
       {cashRegister.isError ? <RetryQueryError error={cashRegister.error} fallback="No se pudo cargar la caja." onRetry={() => { void cashRegister.refetch() }} /> : null}
-      <CashCurrentSections current={cashRegister.data} onClosed={refresh} />
+      <CashCurrentSections current={cashRegister.data} />
       {/* Lo de abajo aparece recién con la caja cargada: si no, el turno en
           curso lo empujaba hacia abajo al llegar (Lighthouse medía un CLS de 0,24
           en escritorio y 0,46 en el celular). */}

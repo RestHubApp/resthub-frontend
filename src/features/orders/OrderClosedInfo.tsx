@@ -61,11 +61,13 @@ export function OrderClosedInfo({ order }: OrderClosedInfoProps) {
   }
   return (
     <div className="flex flex-col gap-3">
-      <dl className="m-0 grid grid-cols-2 gap-y-1 rounded-lg bg-success/10 px-4 py-3 text-sm text-success">
+      {/* Cada valor junto a su etiqueta (no en el otro extremo de la pantalla) y en
+          el color del texto: el tinte verde ya dice que está pagado. */}
+      <dl className="m-0 grid w-full max-w-md grid-cols-[max-content_1fr] gap-x-6 gap-y-1 rounded-lg bg-success/10 px-4 py-3 text-sm">
         {paidRows(order, timeZone).map((row) => (
           <div key={row.label} className="contents" data-testid={`paid-row-${row.label}`}>
-            <dt>{row.label}</dt>
-            <dd className="m-0 text-right tabular-nums">{row.value}</dd>
+            <dt className="text-muted-foreground">{row.label}</dt>
+            <dd className="m-0 font-medium tabular-nums">{row.value}</dd>
           </div>
         ))}
       </dl>

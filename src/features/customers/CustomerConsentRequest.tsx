@@ -8,6 +8,7 @@ import { ErrorMessage } from '@/components/ErrorMessage'
 import { Button } from '@/components/ui/button'
 import { useNotifications } from '@/store/notifications'
 import { customerDefaults, customerRequest } from './customerSchema'
+import { SUBSECTION_TITLE } from '@/components/typography'
 
 interface CustomerConsentRequestProps {
   /** El cliente de la ficha; si ya dio su consentimiento, no se dibuja nada. */
@@ -39,7 +40,7 @@ export function CustomerConsentRequest({ customer }: CustomerConsentRequestProps
   }
   return (
     <section aria-labelledby="consentimiento-titulo" className="flex flex-col gap-2 border-t pt-4">
-      <h3 id="consentimiento-titulo" className="m-0 text-sm font-semibold">Pedirle su consentimiento</h3>
+      <h3 id="consentimiento-titulo" className={SUBSECTION_TITLE}>Pedirle su consentimiento</h3>
       <ConsentField
         id="customer-consent-request"
         checked={isChecked}

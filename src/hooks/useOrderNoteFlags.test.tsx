@@ -34,7 +34,7 @@ function wrapper({ children }: { children: ReactNode }) {
   return <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
 }
 
-function marks(ids: readonly number[], options: OrderNoteFlagsOptions = { live: false }) {
+function marks(ids: readonly number[], options: OrderNoteFlagsOptions = {}) {
   return renderHook(() => useOrderNoteFlags(ids, options), { wrapper })
 }
 
@@ -84,7 +84,7 @@ describe('useOrderNoteFlags', () => {
 
   it('sin permiso o sin pedidos no pregunta al servidor', () => {
     const api = server()
-    const withoutPermission = marks([1], { enabled: false, live: false }).result.current
+    const withoutPermission = marks([1], { enabled: false }).result.current
     marks([])
     expect(api.requests).toHaveLength(0)
     expect(withoutPermission.isLoading).toBe(false)

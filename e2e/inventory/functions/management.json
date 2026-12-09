@@ -127,6 +127,10 @@
     "description": "Cambiar en «Reglas de stock» el monto desde el que una merma pide aprobación, o apagarlo"
   },
   {
+    "id": "funcion:inventario.en-vivo",
+    "description": "El inventario abierto se actualiza solo, sin recargar, cuando otro equipo mueve stock"
+  },
+  {
     "id": "funcion:conteo.iniciar",
     "description": "Iniciar un conteo físico de todos los insumos o de una selección"
   },

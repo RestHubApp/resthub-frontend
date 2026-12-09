@@ -3,7 +3,7 @@ import { Outlet } from 'react-router'
 import type { Session } from '@/api/types'
 import { BottomNav } from './BottomNav'
 import { PreviewBannerGate } from './PreviewBannerGate'
-import { ServerAlerts } from './ServerAlerts'
+import { ServerChannel } from './ServerChannel'
 import { ServerFailureNotice } from './ServerFailureNotice'
 import { ShellOverlays } from './ShellOverlays'
 import { SignedInHeader } from './SignedInHeader'
@@ -23,6 +23,9 @@ interface SignedInShellProps {
  * aviso de la vista previa y el aviso de fallas del servidor. Lo único que
  * cambia son las entradas del menú (las que los permisos de la cuenta dejan
  * abrir, en el orden que ella eligió en «Apariencia») y el nombre de arriba.
+ *
+ * `ServerChannel` mantiene al día los datos del local con los avisos del
+ * servidor, una sola vez para todas las pantallas.
  */
 export function SignedInShell({ account, screens }: SignedInShellProps) {
   const { ordered, bar, rest } = useMenuLayout(screens, account)
@@ -38,7 +41,7 @@ export function SignedInShell({ account, screens }: SignedInShellProps) {
         <div className="flex min-h-dvh min-w-0 flex-col">
           <SignedInHeader account={account} />
           <ServerFailureNotice />
-          <ServerAlerts />
+          <ServerChannel />
           <main
             id="contenido"
             tabIndex={-1}

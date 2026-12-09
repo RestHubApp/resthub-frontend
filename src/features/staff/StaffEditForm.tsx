@@ -1,6 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 
+import { currentUserQueryKey } from '@/api/auth'
 import { updateStaff } from '@/api/staff'
 import type { Role, StaffResponse } from '@/api/types'
 import { FormFooter } from '@/components/FormFooter'
@@ -38,6 +39,10 @@ export function StaffEditForm({ account, roles, isSelf, onDone }: StaffEditFormP
       updateStaff(account.id, isSelf ? { full_name: values.full_name } : identityPayload(values)),
     onSuccess: (updatedAccount) => {
       saveStaffMember(queryClient, updatedAccount)
+      if (isSelf) {
+        // El nombre de arriba sale de la cuenta en sesión, no de la lista del personal.
+        void queryClient.invalidateQueries({ queryKey: currentUserQueryKey })
+      }
       onDone()
     },
   })

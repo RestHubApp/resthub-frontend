@@ -1,7 +1,6 @@
 import { BackLink } from '@/components/BackLink'
 import { DataTable } from '@/components/DataTable'
 import { PageHeader } from '@/components/PageHeader'
-import { SectionCard } from '@/components/SectionCard'
 import { TablePagination } from '@/components/TablePagination'
 import { paths } from '@/services/paths'
 import { HistoryFiltersBar } from './history/HistoryFiltersBar'
@@ -13,7 +12,9 @@ import { RetryQueryError } from '@/components/RetryQueryError'
  * El historial de pedidos del encargado, con filtros y el detalle de cada uno.
  *
  * Se pagina en el servidor: un mes de pedidos no entra en una sola respuesta.
- * Arranca en el dia de hoy, que es lo que se revisa al cerrar la caja.
+ * Arranca en el dia de hoy, que es lo que se revisa al cerrar la caja. Los
+ * filtros son una barra suelta sobre la tabla, sin tarjetas alrededor: la
+ * tabla ya es la superficie.
  */
 export function HistoryView() {
   const { columns, filters, changeFilters, page, setPage, history, total, pages } = useHistoryList()
@@ -22,10 +23,15 @@ export function HistoryView() {
     <div className="flex flex-col gap-5">
       <BackLink to={paths.board.list} label="Tablero" />
       <PageHeader title="Historial de pedidos" description="Todos los pedidos: pagados, cancelados o en curso." />
-      <SectionCard title="Filtros" as="h2">
+      <section aria-label="Filtros">
         <HistoryFiltersBar value={filters} onChange={changeFilters} />
-      </SectionCard>
-      <SectionCard title="Pedidos" description={history.isSuccess ? `${String(total)} en total` : undefined}>
+      </section>
+      <section aria-labelledby="history-orders" className="flex flex-col gap-3">
+        {/* Sin tarjeta no se ve el título, pero ordena los del detalle desplegado. */}
+        <h2 id="history-orders" className="sr-only">Pedidos</h2>
+        <p aria-live="polite" className="m-0 text-sm text-muted-foreground empty:hidden">
+          {history.isSuccess ? `${String(total)} en total` : null}
+        </p>
         {history.isError ? (
           <RetryQueryError error={history.error} fallback="No se pudo cargar el historial." onRetry={() => void history.refetch()} />
         ) : (
@@ -40,7 +46,7 @@ export function HistoryView() {
           />
         )}
         {pages > 1 ? <TablePagination actual={page} total={pages} onChange={setPage} /> : null}
-      </SectionCard>
+      </section>
     </div>
   )
 }

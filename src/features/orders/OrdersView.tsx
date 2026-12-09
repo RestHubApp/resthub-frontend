@@ -8,7 +8,7 @@ import { TakeawayDialog } from './floor/TakeawayDialog'
 import { TakeawayPanel } from './floor/TakeawayPanel'
 import { LiveIndicator } from './LiveIndicator'
 import { OfflineOrdersBanner } from './offline/OfflineOrdersBanner'
-import { useLiveUpdates } from './useLiveUpdates'
+import { useScreenLiveStatus } from '@/store/liveStatus'
 
 const VIEWS = ['mesas', 'llevar', 'mios'] as const
 type View = (typeof VIEWS)[number]
@@ -26,7 +26,7 @@ const TRIGGER = 'min-h-10 text-sm data-active:font-semibold'
  * mesero donde estaba. La pantalla se actualiza sola con los avisos del servidor.
  */
 export function OrdersView() {
-  const live = useLiveUpdates()
+  const live = useScreenLiveStatus()
   const [params, setParams] = useSearchParams()
   const view = viewOf(params.get('vista'))
 
@@ -34,11 +34,10 @@ export function OrdersView() {
     <div className="flex flex-col gap-5">
       <PageHeader
         title="Pedidos"
-        description="Toca una mesa libre para tomar el pedido, u ocupada para verlo."
         actions={
-          <div className="flex flex-wrap items-center gap-3">
-            <TakeawayDialog />
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <LiveIndicator status={live} />
+            <TakeawayDialog />
           </div>
         }
       />

@@ -133,7 +133,7 @@ const CHANGED_CODES: readonly ErrorCode[] = ['conflict', 'balance_changed']
 const DENIED_CODES: readonly ErrorCode[] = [...SESSION_CODES, 'forbidden', 'missing_permission']
 
 /** Si el código es el de una sesión vencida o revocada (no una contraseña equivocada al entrar: ese es `invalid_credentials`). */
-export function isSessionCode(code: ErrorCode | undefined): boolean {
+function isSessionCode(code: ErrorCode | undefined): boolean {
   return code !== undefined && SESSION_CODES.includes(code)
 }
 

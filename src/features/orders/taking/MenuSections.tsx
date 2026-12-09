@@ -2,6 +2,7 @@ import type { OrderMenuItem, OrderMenuSection } from '@/api/types'
 import { EmptyState } from '@/components/EmptyState'
 import { DishRow } from './DishRow'
 import { lineKeyFor } from './useOrderDraft'
+import { ITEM_TITLE } from '@/components/typography'
 
 interface MenuSectionsProps {
   readonly sections: readonly OrderMenuSection[]
@@ -24,10 +25,10 @@ export function MenuSections({ sections, term, quantities, onAdd, onChange }: Me
       ) : null}
       {sections.map((section) => (
         <section key={section.id} aria-labelledby={`categoria-${String(section.id)}`} className="flex flex-col gap-2">
-          <h2 id={`categoria-${String(section.id)}`} className="m-0 text-base font-semibold">
+          <h2 id={`categoria-${String(section.id)}`} className={ITEM_TITLE}>
             {section.name}
           </h2>
-          <ul className="m-0 flex list-none flex-col gap-2 p-0">
+          <ul className="m-0 flex list-none flex-col divide-y divide-border rounded-xl bg-card p-0 ring-1 ring-foreground/10">
             {section.items.map((item) => (
               <DishRow
                 key={item.id}

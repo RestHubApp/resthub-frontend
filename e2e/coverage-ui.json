@@ -1,5 +1,5 @@
 {
-  "total": 509,
+  "total": 510,
   "byType": {
     "ruta": 40,
     "confirmacion": 22,
@@ -7,7 +7,7 @@
     "dialogo": 34,
     "hoja": 14,
     "pestanas": 4,
-    "funcion": 304,
+    "funcion": 305,
     "estado": 76,
     "rol": 6
   },
@@ -331,10 +331,10 @@
       "origin": "src/features/platform/SandboxResetButton.tsx"
     },
     {
-      "id": "confirmacion:reservations/ReservationStatusButton",
+      "id": "confirmacion:reservations/ReservationActions",
       "type": "confirmacion",
-      "description": "action.confirm.title(who)",
-      "origin": "src/features/reservations/ReservationStatusButton.tsx"
+      "description": "CONFIRMS[asked].title(who)",
+      "origin": "src/features/reservations/ReservationActions.tsx"
     },
     {
       "id": "confirmacion:roles/DeleteRoleButton",
@@ -649,10 +649,10 @@
       "origin": "src/features/billing/FiscalDataSheet.tsx"
     },
     {
-      "id": "hoja:customers/CustomerSheet",
+      "id": "hoja:customers/CustomerSheetContent",
       "type": "hoja",
-      "description": "",
-      "origin": "src/features/customers/CustomerSheet.tsx"
+      "description": "data?.name ?? 'Cliente'",
+      "origin": "src/features/customers/CustomerSheetContent.tsx"
     },
     {
       "id": "hoja:insights/MarginsBody",
@@ -1522,6 +1522,12 @@
       "id": "funcion:inventario.monto-aprobacion",
       "type": "funcion",
       "description": "Cambiar en «Reglas de stock» el monto desde el que una merma pide aprobación, o apagarlo",
+      "origin": "e2e/inventory/functions/management.json"
+    },
+    {
+      "id": "funcion:inventario.en-vivo",
+      "type": "funcion",
+      "description": "El inventario abierto se actualiza solo, sin recargar, cuando otro equipo mueve stock",
       "origin": "e2e/inventory/functions/management.json"
     },
     {

@@ -16,7 +16,7 @@ export function CashWaiterTable({ rows }: CashWaiterTableProps) {
 
   return (
     <Table label="Propinas por mesero">
-      <caption className="pb-2 text-left text-sm font-medium">Propinas por mesero (a entregar al cerrar)</caption>
+      <caption className="caption-top pb-2 text-left text-sm font-semibold">Propinas por mesero (a entregar al cerrar)</caption>
       <TableHeader>
         <TableRow>
           <TableHead scope="col">Mesero</TableHead>

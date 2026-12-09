@@ -86,7 +86,8 @@ describe('ReservationDialog', () => {
     const { api, user } = open()
     api.on('put', EDIT_URL, reservation())
 
-    await user.click(await screen.findByRole('button', { name: 'Editar' }))
+    await user.click(await screen.findByRole('button', { name: /^Más acciones de la reserva de/u }))
+    await user.click(await screen.findByRole('menuitem', { name: 'Editar' }))
     const window = within(await screen.findByRole('dialog', { name: 'Reserva de Familia Huamán' }))
     expect(window.getByLabelText(TO_NAME)).toHaveValue('Familia Huamán')
     expect(window.getByLabelText('Hora')).toHaveValue('20:00')
@@ -108,7 +109,8 @@ describe('ReservationDialog', () => {
     const { api, user } = open()
     api.on('put', EDIT_URL, reservation({ table_id: null }))
 
-    await user.click(await screen.findByRole('button', { name: 'Editar' }))
+    await user.click(await screen.findByRole('button', { name: /^Más acciones de la reserva de/u }))
+    await user.click(await screen.findByRole('menuitem', { name: 'Editar' }))
     const window = within(await screen.findByRole('dialog'))
     await window.findByRole('option', { name: TERRACE })
     await user.selectOptions(window.getByLabelText(TABLE), 'Mesa 1')

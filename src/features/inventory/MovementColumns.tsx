@@ -15,7 +15,7 @@ export function buildMovementColumns(timeZone: string): DataColumn<Movement>[] {
     {
       id: 'cantidad',
       header: 'Cantidad',
-      className: 'tabular-nums font-semibold',
+      className: 'text-right tabular-nums font-semibold',
       cell: (mov) => (
         <span className={Number(mov.quantity) < 0 ? 'text-destructive' : 'text-success'}>
           {formatSignedQuantity(mov.quantity, mov.unit)}
@@ -25,7 +25,7 @@ export function buildMovementColumns(timeZone: string): DataColumn<Movement>[] {
     {
       id: 'costo',
       header: 'Costo',
-      className: 'tabular-nums',
+      className: 'text-right tabular-nums',
       cell: (mov) => (mov.unit_cost === null ? '—' : formatUnitCost(mov.unit_cost, mov.unit)),
     },
     {

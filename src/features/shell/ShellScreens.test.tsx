@@ -150,7 +150,7 @@ describe('franja de la vista previa', () => {
   it('resalta el tiempo cuando faltan cinco minutos o menos', () => {
     openPreview(60)
 
-    expect(screen.getByRole('timer')).toHaveClass('bg-white')
+    expect(screen.getByRole('timer')).toHaveClass('bg-warning-foreground')
   })
 })
 

@@ -41,7 +41,7 @@ export function MoreSheet({ entries, account }: MoreSheetProps) {
         side="bottom"
         className="max-h-[85dvh] gap-3 overflow-y-auto rounded-t-2xl px-4 pt-5 pb-[max(1rem,env(safe-area-inset-bottom))]"
       >
-        <SheetTitle className="m-0 px-3 font-heading text-lg font-semibold">{label}</SheetTitle>
+        <SheetTitle className="px-3">{label}</SheetTitle>
         <SheetDescription className="sr-only">
           Otras pantallas, accesibilidad, tu perfil y la salida.
         </SheetDescription>

@@ -1,5 +1,6 @@
 import type { OrderResponse } from '@/api/types'
 import { OrderListItem } from './OrderListItem'
+import { GROUP_LABEL } from '@/components/typography'
 
 interface OrderListProps {
   readonly title: string
@@ -13,7 +14,7 @@ export function OrderList({ title, orders }: OrderListProps) {
   }
   return (
     <section className="flex flex-col gap-2">
-      <h2 className="m-0 text-sm font-semibold text-muted-foreground">
+      <h2 className={GROUP_LABEL}>
         {title} ({orders.length})
       </h2>
       <ul className="m-0 flex list-none flex-col gap-2 p-0">

@@ -26,7 +26,7 @@ export function PurchaseOrderCard({ order, canManage, isBusy, onSend, onReceive,
   const isOpen = order.status === 'draft' || order.status === 'sent'
 
   return (
-    <li className="flex flex-col gap-2 rounded-lg p-3 ring-1 ring-input">
+    <li className="flex flex-col gap-2 rounded-lg p-3 ring-1 ring-border">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="font-semibold">OC {order.number} · {order.supplier_name}</span>
         <Badge variant={STATUS_VARIANTS[order.status]} className="font-semibold">{order.status_label}</Badge>

@@ -12,14 +12,13 @@ interface CustomerSheetBodyProps {
   readonly customer: Customer | undefined
   readonly error: unknown
   readonly canEdit: boolean
-  readonly onEdit: (customer: Customer) => void
   readonly onClose: () => void
   /** El «Ver completo» de la ficha; `undefined` si ya se reveló. Solo se ofrece si el servidor enmascaró el contacto. */
   readonly reveal: ReturnType<typeof useRevealContact>['reveal'] | undefined
 }
 
 /** El cuerpo de la ficha: el error de carga, el detalle y, con permiso, los derechos ARCO. */
-export function CustomerSheetBody({ customer, error, canEdit, onEdit, onClose, reveal }: CustomerSheetBodyProps) {
+export function CustomerSheetBody({ customer, error, canEdit, onClose, reveal }: CustomerSheetBodyProps) {
   const timeZone = useTimeZone()
   const canErase = useCan(PERMISSION.customersErase)
 
@@ -27,9 +26,7 @@ export function CustomerSheetBody({ customer, error, canEdit, onEdit, onClose, r
     <>
       {error === null ? null : <ErrorMessage error={error} fallback="No se pudo cargar." />}
       {customer?.masked === true && reveal !== undefined ? <RevealContact reveal={reveal} /> : null}
-      {customer ? <CustomerDetail customer={customer} timeZone={timeZone} canEdit={canEdit} onEdit={() => {
-        onEdit(customer)
-      }} /> : null}
+      {customer ? <CustomerDetail customer={customer} timeZone={timeZone} canEdit={canEdit} /> : null}
       {customer && canErase ? <CustomerRights customer={customer} onErased={onClose} /> : null}
     </>
   )

@@ -1,5 +1,6 @@
 import type { MenuSection } from '@/api/types'
 import { StatusBadge } from '@/components/StatusBadge'
+import { SECTION_TITLE } from '@/components/typography'
 
 interface CategoryTitleProps {
   readonly category: MenuSection
@@ -25,7 +26,7 @@ export function CategoryTitle({ category, headingId }: CategoryTitleProps) {
   return (
     <div className="flex min-w-0 flex-col gap-1">
       <div className="flex flex-wrap items-center gap-2">
-        <h2 id={headingId} className="m-0 font-heading text-lg leading-snug font-semibold">
+        <h2 id={headingId} className={SECTION_TITLE}>
           {category.name}
         </h2>
         {category.is_active ? null : <StatusBadge label="Inactiva" />}

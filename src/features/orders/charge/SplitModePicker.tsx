@@ -25,7 +25,7 @@ export function SplitModePicker({ value, onChange }: SplitModePickerProps) {
         {MODES.map((mode) => (
           <label
             key={mode.value}
-            className="flex min-h-11 cursor-pointer items-center justify-center rounded-lg px-2 text-center text-sm font-semibold ring-1 ring-input transition-colors hover:bg-muted has-checked:bg-primary has-checked:text-primary-foreground has-checked:ring-primary has-focus-visible:ring-3 has-focus-visible:ring-ring/50"
+            className="flex min-h-11 cursor-pointer items-center justify-center rounded-lg px-2 text-center text-sm font-semibold ring-1 ring-input transition-colors hover:bg-muted has-checked:bg-secondary has-checked:text-secondary-foreground has-checked:ring-2 has-checked:ring-primary has-focus-visible:ring-3 has-focus-visible:ring-ring/50"
           >
             <input
               type="radio"

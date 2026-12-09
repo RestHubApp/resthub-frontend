@@ -4,6 +4,7 @@ import { Dialog as DialogPrimitive } from "radix-ui"
 
 import { Button } from "@/components/ui/button"
 import { XIcon } from "lucide-react"
+import { SECTION_TITLE } from "@/components/typography"
 
 function Dialog({
   ...props
@@ -95,7 +96,7 @@ function DialogTitle({
     <DialogPrimitive.Title
       data-slot="dialog-title"
       className={cn(
-        "font-heading text-base leading-none font-medium",
+        SECTION_TITLE,
         className
       )}
       {...props}

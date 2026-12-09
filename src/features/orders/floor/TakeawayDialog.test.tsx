@@ -12,7 +12,6 @@ const RECEIVES = 'Nombre de quien recibe'
 const CUSTOMERS = '/customers'
 const CURRENT_ROUTE = { name: 'Ruta actual' }
 const NAME = 'Nombre del cliente (opcional)'
-const SEARCH = 'Buscar cliente frecuente (opcional)'
 
 function open() {
   const api = server()
@@ -96,29 +95,6 @@ describe('TakeawayDialog', () => {
     expect(destination().searchParams.get('telefono')).toBe('912345678')
   })
 
-  it('elegir un cliente frecuente llena sus datos', async () => {
-    const mount = open()
-    mount.api.on('get', CUSTOMERS, { items: [customer()], total: 1 })
-    const window = await openWindow(mount)
-    await mount.user.click(within(window).getByRole('radio', { name: 'Delivery' }))
-    await mount.user.type(within(window).getByLabelText(SEARCH), 'Rosa')
-    await mount.user.click(await within(window).findByRole('button', { name: /Rosa Quispe/u }))
-
-    expect(within(window).getByLabelText(RECEIVES)).toHaveValue('Rosa Quispe')
-    expect(within(window).getByLabelText(ADDRESS)).toHaveValue('Jr. Cusco 120')
-    expect(mount.api.calls('get', CUSTOMERS).at(-1)?.params).toMatchObject({ q: 'Rosa' })
-  })
-
-  it('la búsqueda espera tres letras y avisa si el cliente no está', async () => {
-    const mount = open()
-    const window = await openWindow(mount)
-    const search = within(window).getByLabelText(SEARCH)
-    await mount.user.type(search, 'Ro')
-    expect(mount.api.calls('get', CUSTOMERS)).toHaveLength(0)
-    await mount.user.type(search, 'x')
-    expect(await within(window).findByText('No está en la libreta: escribe sus datos abajo.')).toBeInTheDocument()
-  })
-
   it('cancelar cierra la ventana y la siguiente vez empieza vacía', async () => {
     const mount = open()
     mount.api.on('get', CUSTOMERS, withoutResponse)
@@ -129,5 +105,36 @@ describe('TakeawayDialog', () => {
 
     window = await openWindow(mount)
     expect(within(window).getByLabelText(NAME)).toHaveValue('')
+  })
+})
+
+describe('TakeawayDialog: el nombre busca en la libreta', () => {
+  it('elegir un cliente frecuente llena sus datos', async () => {
+    const mount = open()
+    mount.api.on('get', CUSTOMERS, { items: [customer()], total: 1 })
+    const window = await openWindow(mount)
+    await mount.user.click(within(window).getByRole('radio', { name: 'Delivery' }))
+    await mount.user.type(within(window).getByLabelText(RECEIVES), 'Rosa')
+    await mount.user.click(await within(window).findByRole('button', { name: /Rosa Quispe/u }))
+
+    expect(within(window).getByLabelText(RECEIVES)).toHaveValue('Rosa Quispe')
+    expect(within(window).getByLabelText(ADDRESS)).toHaveValue('Jr. Cusco 120')
+    expect(mount.api.calls('get', CUSTOMERS).at(-1)?.params).toMatchObject({ q: 'Rosa' })
+
+    await mount.user.click(within(window).getByRole('button', { name: 'Elegir otro' }))
+    expect(within(window).getByLabelText(RECEIVES)).toHaveValue('')
+    expect(within(window).getByLabelText(ADDRESS)).toHaveValue('')
+    expect(within(window).getByRole('radio', { name: 'Delivery' })).toBeChecked()
+  })
+
+  it('el nombre busca en la libreta desde la tercera letra y, en un delivery, avisa si el cliente no está', async () => {
+    const mount = open()
+    const window = await openWindow(mount)
+    await mount.user.click(within(window).getByRole('radio', { name: 'Delivery' }))
+    const search = within(window).getByLabelText(RECEIVES)
+    await mount.user.type(search, 'Ro')
+    expect(mount.api.calls('get', CUSTOMERS)).toHaveLength(0)
+    await mount.user.type(search, 'x')
+    expect(await within(window).findByText('No está en la libreta: escribe sus datos abajo.')).toBeInTheDocument()
   })
 })

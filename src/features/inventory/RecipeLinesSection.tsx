@@ -4,6 +4,7 @@ import { AddRecipeLine } from './AddRecipeLine'
 import type { RecipeValues } from './inventorySchema'
 import { lineCost, type RecipeIngredient } from './recipeMath'
 import { RecipeLineRow } from './RecipeLineRow'
+import { SECTION_TITLE } from '@/components/typography'
 
 interface RecipeLinesSectionProps {
   readonly fields: readonly FieldArrayWithId<RecipeValues, 'lines'>[]
@@ -32,7 +33,7 @@ export function RecipeLinesSection({
 }: RecipeLinesSectionProps) {
   return (
     <section aria-labelledby="receta-insumos" className="flex flex-col gap-3 rounded-xl bg-card p-4 ring-1 ring-foreground/10 sm:p-5">
-      <h2 id="receta-insumos" className="m-0 font-heading text-lg font-semibold">
+      <h2 id="receta-insumos" className={SECTION_TITLE}>
         Insumos por porción
       </h2>
       {fields.length === 0 ? (

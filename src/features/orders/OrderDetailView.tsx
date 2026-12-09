@@ -8,8 +8,9 @@ import { paths } from '@/services/paths'
 import { LiveIndicator } from './LiveIndicator'
 import { OrderDetailBody } from './OrderDetailBody'
 import { RetryQueryError } from '@/components/RetryQueryError'
+import { isActive } from './orderLabels'
 import { useAllergyFlags } from './useAllergyFlags'
-import { useLiveUpdates } from './useLiveUpdates'
+import { useScreenLiveStatus } from '@/store/liveStatus'
 
 /**
  * Un pedido: sus platos, su estado y el paso que sigue.
@@ -20,7 +21,7 @@ import { useLiveUpdates } from './useLiveUpdates'
  */
 export function OrderDetailView() {
   const orderId = Number(useParams()['orderId'])
-  const live = useLiveUpdates()
+  const live = useScreenLiveStatus()
   const orderResult = useQuery({ ...orderQuery(orderId), enabled: Number.isInteger(orderId) })
   const notes = useAllergyFlags(Number.isInteger(orderId) ? [orderId] : [])
 
@@ -36,8 +37,10 @@ export function OrderDetailView() {
     )
   }
 
+  // Un pedido en curso lleva la barra de acciones fija al pie en el celular: el final de la página no queda debajo.
+  const barSpace = isActive(orderResult.data.status) ? 'pb-20 lg:pb-0' : ''
   return (
-    <div className="flex flex-col gap-5">
+    <div className={`flex flex-col gap-5 ${barSpace}`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <BackLink to={paths.orders.list} label="Pedidos" />
         <LiveIndicator status={live} />

@@ -27,7 +27,7 @@ export function TakeawayPanel() {
     return (
       <EmptyState
         title="No hay pedidos para llevar ni delivery en curso"
-        description="Usa el botón «Para llevar / Delivery» de arriba para tomar uno."
+        description="Toca «Para llevar / Delivery», junto al título, para tomar uno."
       />
     )
   }

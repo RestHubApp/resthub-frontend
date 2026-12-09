@@ -1,13 +1,16 @@
+import { cn } from 'cn'
 import type { ReactNode } from 'react'
 
 import { Icon } from './Icon'
 import * as icons from './icons'
+import { SECTION_TITLE } from './typography'
 
 type Level = 'h2' | 'h3' | 'h4'
 
+// Un `h4` es un título dentro de otra sección: baja un tamaño.
 const SIZES: Record<Level, string> = {
-  h2: 'text-lg',
-  h3: 'text-lg',
+  h2: '',
+  h3: '',
   h4: 'text-base',
 }
 
@@ -40,7 +43,7 @@ export function CollapsibleHeading({
 
   return (
     <div className="flex min-w-0 flex-1 flex-col gap-1">
-      <Heading className={`m-0 font-heading leading-snug font-semibold text-foreground ${SIZES[as]}`}>
+      <Heading className={cn(SECTION_TITLE, SIZES[as])}>
         <button
           type="button"
           aria-expanded={open}

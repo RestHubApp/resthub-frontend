@@ -8,6 +8,7 @@ import { TermsConsents } from './TermsConsents'
 import { TermsSignOut } from './TermsSignOut'
 import { hasCode } from '@/services/apiError'
 import { useAcceptTerms } from './useAcceptTerms'
+import { PAGE_TITLE } from '@/components/typography'
 
 /**
  * Ley N.º 29733: antes de trabajar, cada cuenta da dos consentimientos
@@ -24,7 +25,7 @@ export function TermsGate({ account }: { readonly account: StaffSession }) {
     <section aria-labelledby="terminos-titulo" className="mx-auto flex w-full max-w-xl items-center py-8">
       <Card className="w-full gap-5 py-6">
         <CardHeader className="gap-2 px-6">
-          <h1 id="terminos-titulo" className="m-0 font-heading text-2xl font-bold">Antes de empezar</h1>
+          <h1 id="terminos-titulo" className={PAGE_TITLE}>Antes de empezar</h1>
         </CardHeader>
         <CardContent className="flex flex-col gap-3 px-6 leading-relaxed">
           <p className="m-0">

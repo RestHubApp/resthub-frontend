@@ -2,6 +2,7 @@ import { Link } from 'react-router'
 
 import { useHashFocus } from '@/hooks/useHashFocus'
 import { paths, PRIVACY_RIGHTS_ANCHOR } from '@/services/paths'
+import { PAGE_TITLE, SECTION_TITLE } from '@/components/typography'
 
 /**
  * La versión de este texto. Es la misma que `PRIVACY_VERSION` en el backend
@@ -96,14 +97,14 @@ export function PrivacyView() {
     // Se dibuja dentro del armazón, que ya tiene su <main>: un artículo y no otro.
     <article className="mx-auto flex w-full max-w-3xl flex-col gap-6 py-2">
       <header className="flex flex-col gap-2">
-        <h1 className="m-0 font-heading text-2xl font-bold sm:text-3xl">Política de privacidad</h1>
+        <h1 className={PAGE_TITLE}>Política de privacidad</h1>
         <p className="m-0 text-sm text-muted-foreground">
           {`Versión ${PRIVACY_VERSION}. Conforme a la Ley N.º 29733, Ley de Protección de Datos Personales del Perú.`}
         </p>
       </header>
       {SECTIONS.map((section) => (
         <section key={section.id} id={section.id} tabIndex={-1} className="flex scroll-mt-4 flex-col gap-2 outline-none">
-          <h2 className="m-0 text-lg font-semibold">{section.title}</h2>
+          <h2 className={SECTION_TITLE}>{section.title}</h2>
           {section.paragraphs.map((paragraph) => (
             <p key={paragraph} className="m-0 leading-relaxed">
               {paragraph}

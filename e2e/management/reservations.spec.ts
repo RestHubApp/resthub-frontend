@@ -23,7 +23,7 @@ test('GES-23 el encargado toma reservas de otro día, el servidor no deja cruzar
     'funcion:reservas.no-vinieron',
     'funcion:reservas.cancelar',
     'funcion:reservas.cambiar-dia',
-    'confirmacion:reservations/ReservationStatusButton',
+    'confirmacion:reservations/ReservationActions',
     'estado:reservas.vacio',
     'estado:reservas.error',
   )
@@ -43,7 +43,7 @@ test('GES-23 el encargado toma reservas de otro día, el servidor no deja cruzar
   await expect(page.getByText('No hay reservas para este día')).toBeVisible()
   await page.getByRole('main').getByLabel('Día', { exact: true }).fill(manana)
   const group = page.getByRole('listitem').filter({ hasText: 'Grupo Vargas' })
-  await expect(group).toContainText('6 personas · sin mesa')
+  await expect(group).toContainText('6 personas, sin mesa')
   await expect(group).toContainText('Reservada')
 
   await page.getByRole('button', { name: 'Nueva reserva' }).click()
@@ -64,7 +64,9 @@ test('GES-23 el encargado toma reservas de otro día, el servidor no deja cruzar
   await registration.getByRole('button', { name: 'Guardar' }).click()
   await expect(notice(page, 'Reserva de Familia Quispe guardada.')).toBeVisible()
   const quispe = page.getByRole('listitem').filter({ hasText: 'Familia Quispe' })
-  await expect(quispe).toContainText('4 personas · Mesa 2 · 987111222 · Cumpleaños')
+  await expect(quispe).toContainText('4 personas, Mesa 2')
+  await expect(quispe.getByRole('link', { name: '987111222' })).toHaveAttribute('href', 'tel:987111222')
+  await expect(quispe).toContainText('Cumpleaños')
 
   // La misma mesa, una hora después, choca con la reserva de las 20:00.
   await page.getByRole('button', { name: 'Nueva reserva' }).click()
@@ -82,30 +84,35 @@ test('GES-23 el encargado toma reservas de otro día, el servidor no deja cruzar
   await registration.getByRole('button', { name: 'Guardar' }).click()
   await expect(notice(page, 'Reserva de Señor Torres guardada.')).toBeVisible()
   const torres = page.getByRole('listitem').filter({ hasText: 'Señor Torres' })
-  await expect(torres).toContainText('2 personas · Mesa 3')
+  await expect(torres).toContainText('2 personas, Mesa 3')
 
-  await quispe.getByRole('button', { name: 'Editar' }).click()
+  // Editar, no vinieron y cancelar van en «⋯»; «Llegaron» queda a la vista.
+  await quispe.getByRole('button', { name: 'Más acciones de la reserva de Familia Quispe' }).click()
+  await page.getByRole('menuitem', { name: 'Editar' }).click()
   const edit = page.getByRole('dialog', { name: 'Reserva de Familia Quispe' })
   await expect(edit.getByLabel('Hora')).toHaveValue('20:00')
   await edit.getByLabel('Personas').fill('5')
   await edit.getByRole('button', { name: 'Guardar' }).click()
   await expect(notice(page, 'Reserva de Familia Quispe guardada.')).toBeVisible()
-  await expect(quispe).toContainText('5 personas · Mesa 2')
+  await expect(quispe).toContainText('5 personas, Mesa 2')
 
   // Llegaron, no vinieron, cancelada: ya no se ofrecen acciones.
   await quispe.getByRole('button', { name: 'Llegaron' }).click()
   await expect(notice(page, 'Familia Quispe: Llegaron.')).toBeVisible()
   await expect(quispe.getByRole('button')).toHaveCount(0)
   // No vinieron y cancelada no se deshacen: se confirman, y «Volver» no cambia nada.
-  await torres.getByRole('button', { name: 'No vinieron' }).click()
+  await torres.getByRole('button', { name: 'Más acciones de la reserva de Señor Torres' }).click()
+  await page.getByRole('menuitem', { name: 'No vinieron' }).click()
   const noShow = page.getByRole('alertdialog', { name: /^¿Marcar que no vino la reserva de Señor Torres a las /u })
   await noShow.getByRole('button', { name: 'Volver' }).click()
   await expect(noShow).toBeHidden()
   await expect(torres).toContainText('Reservada')
-  await torres.getByRole('button', { name: 'No vinieron' }).click()
+  await torres.getByRole('button', { name: 'Más acciones de la reserva de Señor Torres' }).click()
+  await page.getByRole('menuitem', { name: 'No vinieron' }).click()
   await noShow.getByRole('button', { name: 'No vinieron' }).click()
   await expect(notice(page, 'Señor Torres: No vinieron.')).toBeVisible()
-  await group.getByRole('button', { name: 'Cancelar' }).click()
+  await group.getByRole('button', { name: 'Más acciones de la reserva de Grupo Vargas' }).click()
+  await page.getByRole('menuitem', { name: 'Cancelar la reserva' }).click()
   await page.getByRole('alertdialog', { name: /^¿Cancelar la reserva de Grupo Vargas a las /u }).getByRole('button', { name: 'Cancelar la reserva' }).click()
   await expect(group).toContainText('Cancelada')
   await evidence(page, 'ges-23-3-estados')

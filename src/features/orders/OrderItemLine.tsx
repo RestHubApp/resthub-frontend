@@ -38,7 +38,7 @@ export function OrderItemLine({ item, showPrice = false, flag, action }: OrderIt
         {item.modifiers.length > 0 ? (
           <p className="m-0 text-sm font-medium">{item.modifiers.map((modifier) => modifier.option).join(' · ')}</p>
         ) : null}
-        <ItemNote note={item.notes} flag={flag} />
+        <ItemNote note={item.notes} flag={flag} className="mt-1" />
       </div>
     </li>
   )

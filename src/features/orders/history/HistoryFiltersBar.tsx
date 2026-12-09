@@ -16,10 +16,12 @@ interface HistoryFiltersBarProps {
 const STAFF = { limit: MAX_STAFF_PAGE, ordering: 'full_name' } as const
 
 /**
- * Fechas, estado, tipo y mesero.
+ * Fechas, estado, mesero y tipo.
  *
  * La lista de meseros sale del personal, que solo lee quien lo administra. Sin
- * ese permiso el filtro no aparece, en vez de mostrarse vacio.
+ * ese permiso el filtro no aparece, en vez de mostrarse vacio. El tipo va
+ * último y, con el filtro de mesero, a lo ancho en el celular: así las filas
+ * quedan parejas.
  */
 export function HistoryFiltersBar({ value, onChange }: HistoryFiltersBarProps) {
   const canViewStaff = useCan(PERMISSION.staffManage)
@@ -46,17 +48,6 @@ export function HistoryFiltersBar({ value, onChange }: HistoryFiltersBarProps) {
           change({ status })
         }}
       />
-      <FilterSelect
-        id="historial-tipo"
-        label="Tipo"
-        allLabel="En mesa y para llevar"
-        className="col-span-2 md:col-span-1"
-        value={value.type}
-        options={TYPE_OPTIONS}
-        onChange={(type) => {
-          change({ type })
-        }}
-      />
       {canViewStaff ? (
         <FilterSelect
           id="historial-mesero"
@@ -69,6 +60,17 @@ export function HistoryFiltersBar({ value, onChange }: HistoryFiltersBarProps) {
           }}
         />
       ) : null}
+      <FilterSelect
+        id="historial-tipo"
+        label="Tipo"
+        allLabel="En mesa y para llevar"
+        className={canViewStaff ? 'col-span-2 md:col-span-1' : ''}
+        value={value.type}
+        options={TYPE_OPTIONS}
+        onChange={(type) => {
+          change({ type })
+        }}
+      />
     </div>
   )
 }

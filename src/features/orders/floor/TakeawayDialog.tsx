@@ -16,7 +16,8 @@ export function TakeawayDialog() {
   const [isOpen, setIsOpen] = useState(false)
   return (
     <>
-      <Button type="button" onClick={() => {
+      {/* Contorno: lo principal de la pantalla es tocar una mesa, no este botón. */}
+      <Button type="button" variant="outline" onClick={() => {
         setIsOpen(true)
       }}>
         <Icon glyph={icons.takeaway} size={18} />

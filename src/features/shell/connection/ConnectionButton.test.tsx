@@ -1,15 +1,15 @@
 import { afterEach, describe, expect, it, jest } from '@jest/globals'
-import { act, screen } from '@testing-library/react'
+import { act, screen, waitFor } from '@testing-library/react'
 
+import { noticesChannel } from '#jest/channel'
 import { order } from '#jest/fixtures/orders'
 import { mountScreen, server, signInAs, withoutNetwork } from '#jest/harness'
 import type { OpenOrderRequest } from '@/api/types'
-import { reportLiveStatus } from '@/store/liveStatus'
+import { subscribeServerEvents } from '@/services/eventChannel'
 import { enqueueOrder, queuedOrders, removeQueued } from '@/store/offlineQueue'
 import { ConnectionButton } from './ConnectionButton'
 
 const OWNER = { userId: 7, restaurantId: 1 }
-const CHANNEL = Symbol('pantalla')
 const ONLINE = 'Conexión en vivo: en línea'
 const RETRY = 'Reintentar ahora'
 const ORDERS = '/orders'
@@ -40,35 +40,62 @@ function open() {
   return mountScreen(<ConnectionButton />)
 }
 
+let stopListening: (() => void) | null = null
+
+/** El canal en vivo abierto, como lo deja el armazón, y ya conectado al servidor falso. */
+async function openChannel() {
+  const channel = noticesChannel()
+  signInAs()
+  stopListening = subscribeServerEvents(() => undefined)
+  await waitFor(() => {
+    expect(channel.connections).toHaveLength(1)
+  })
+  return channel
+}
+
 afterEach(() => {
   jest.restoreAllMocks()
-  reportLiveStatus(CHANNEL, null)
+  stopListening?.()
+  stopListening = null
   for (const inQueue of queuedOrders(OWNER)) {
     removeQueued(inQueue.request.client_request_id ?? '')
   }
 })
 
 describe('ConnectionButton', () => {
-  it('en línea y con el canal en vivo conectado, se anuncia «en línea» (punto verde)', () => {
-    reportLiveStatus(CHANNEL, 'live')
+  it('en línea y con el canal en vivo conectado, se anuncia «en línea» (punto verde)', async () => {
+    const channel = await openChannel()
     open()
+    channel.issue('ready', '{}')
 
-    const button = screen.getByRole('button', { name: ONLINE })
+    const button = await screen.findByRole('button', { name: ONLINE })
     expect(button).toHaveAttribute('title', ONLINE)
     expect(button).toHaveAttribute(STATE, 'online')
   })
 
-  it('con el canal cortado se anuncia «reconectando» (ámbar), y vuelve al reconectar', () => {
-    reportLiveStatus(CHANNEL, 'offline')
+  it('mientras el canal abre por primera vez no anuncia un corte', async () => {
+    await openChannel()
     open()
 
-    const button = screen.getByRole('button', { name: 'Conexión en vivo: reconectando' })
+    expect(screen.getByRole('button', { name: ONLINE })).toHaveAttribute(STATE, 'online')
+  })
+
+  it('con el canal cortado se anuncia «reconectando» (ámbar), y vuelve al reconectar', async () => {
+    const channel = await openChannel()
+    open()
+    channel.issue('ready', '{}')
+    await screen.findByRole('button', { name: ONLINE })
+
+    channel.cut()
+    const button = await screen.findByRole('button', { name: 'Conexión en vivo: reconectando' })
     expect(button).toHaveAttribute(STATE, 'reconnecting')
 
-    act(() => {
-      reportLiveStatus(CHANNEL, 'live')
-    })
-    expect(screen.getByRole('button', { name: ONLINE })).toBeInTheDocument()
+    // El canal reintenta solo a los tres segundos.
+    await waitFor(() => {
+      expect(channel.connections).toHaveLength(2)
+    }, { timeout: 5000 })
+    channel.issue('ready', '{}')
+    expect(await screen.findByRole('button', { name: ONLINE })).toBeInTheDocument()
   })
 
   it('sin red se anuncia «sin conexión» (rojo)', () => {

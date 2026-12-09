@@ -6,6 +6,7 @@ import { AllergyAlert } from '@/features/orders/AllergyAlert'
 import { ItemNote } from '@/features/orders/ItemNote'
 import { allergyIn, type FlagFor } from '@/features/orders/noteFlags'
 import { dishCount, orderPlace } from '@/features/orders/orderLabels'
+import { PAGE_TITLE } from '@/components/typography'
 
 interface OrderHeaderProps {
   readonly order: OrderResponse
@@ -18,7 +19,7 @@ export function OrderHeader({ order, flagFor }: OrderHeaderProps) {
   return (
     <header className="flex flex-col gap-2">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-        <h1 className="m-0 font-heading text-2xl leading-tight font-bold text-foreground sm:text-3xl">
+        <h1 className={PAGE_TITLE}>
           Pedido #{order.number}
         </h1>
         <OrderStatusBadge status={order.status} />

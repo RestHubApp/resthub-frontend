@@ -12,7 +12,7 @@ interface SupplierRowProps {
 /** Un proveedor con su contacto y, a quien puede gestionar, el botón de editar. */
 export function SupplierRow({ supplier, canManage, onEdit }: SupplierRowProps) {
   return (
-    <li className="flex flex-wrap items-center justify-between gap-2 rounded-lg px-3 py-2 ring-1 ring-input">
+    <li className="flex flex-wrap items-center justify-between gap-2 rounded-lg px-3 py-2 ring-1 ring-border">
       <span className="flex flex-col">
         <span className="font-medium">{supplier.name}</span>
         <span className="text-sm text-muted-foreground">

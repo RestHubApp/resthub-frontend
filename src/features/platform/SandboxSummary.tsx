@@ -2,6 +2,7 @@ import type { PlatformSandbox } from '@/api/types'
 import { EmptyState } from '@/components/EmptyState'
 import { formatDateTime } from '@/services/format'
 import { PLATFORM_TIME_ZONE } from './platformTime'
+import { ITEM_TITLE } from '@/components/typography'
 
 const TERM = 'm-0 text-sm text-muted-foreground'
 const DATA = 'm-0 text-base font-medium break-words'
@@ -41,7 +42,7 @@ export function SandboxSummary({ sandbox }: SandboxSummaryProps) {
         </div>
       </dl>
       <div className="flex flex-col gap-2">
-        <h3 className="m-0 text-base font-semibold">Cuentas de muestra</h3>
+        <h3 className={ITEM_TITLE}>Cuentas de muestra</h3>
         {sandbox.accounts.length === 0 ? (
           <p className="m-0 text-sm text-muted-foreground">No tiene cuentas activas. Reinícialo para recuperarlas.</p>
         ) : (

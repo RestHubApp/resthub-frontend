@@ -1,7 +1,7 @@
 import { useState } from 'react'
 
 import { closeCash } from '@/api/cash'
-import type { CashSession, CloseCashRequest } from '@/api/types'
+import type { CloseCashRequest } from '@/api/types'
 import { toCents } from '@/services/format'
 import { differenceLabel } from './cashDifference'
 import { useCashMutation } from './useCashMutation'
@@ -13,13 +13,12 @@ import { useCashMutation } from './useCashMutation'
  * (`ask`) y solo al confirmarla (`confirm`) sale el cierre. Enter en el monto
  * hace lo mismo.
  */
-export function useCloseCash(onClosed: (session: CashSession) => void) {
+export function useCloseCash() {
   const [toConfirm, setToConfirm] = useState<CloseCashRequest | null>(null)
   const close = useCashMutation({
     mutationFn: (payload: CloseCashRequest) => closeCash(payload),
     success: (closed) => `Caja cerrada. ${differenceLabel(toCents(closed.difference ?? '0'))}.`,
     failure: 'No se pudo cerrar la caja.',
-    onSuccess: onClosed,
   })
 
   return {

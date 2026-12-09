@@ -25,6 +25,7 @@ export function VoidPaymentForm({ order, payment, onClose }: VoidPaymentFormProp
     success: (updated) => voidedPaymentMessage(payment, updated),
     // «Ya estaba anulado» o «el turno se cerró»: el pedido cambió, se relee.
     shouldRereadOnError: true,
+    movesMoney: true,
     onSuccess: onClose,
   })
 

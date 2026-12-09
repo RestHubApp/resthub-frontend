@@ -15,7 +15,10 @@ const MODES: readonly { value: TakeawayMode; label: string }[] = [
   { value: 'delivery', label: 'Delivery' },
 ]
 
-/** Elegir cómo se entrega el pedido: recoge en el local o delivery. */
+/**
+ * Elegir cómo se entrega el pedido: recoge en el local o delivery. El modo
+ * elegido se marca con el borde de marca, no con el relleno del botón de guardar.
+ */
 export function TakeawayModePicker({ value, onChange }: TakeawayModePickerProps) {
   return (
     <div role="radiogroup" aria-label="Cómo se entrega" className="grid grid-cols-2 gap-2">
@@ -25,7 +28,8 @@ export function TakeawayModePicker({ value, onChange }: TakeawayModePickerProps)
           type="button"
           role="radio"
           aria-checked={value === modeOption.value}
-          variant={value === modeOption.value ? 'default' : 'outline'}
+          variant="outline"
+          className="aria-checked:border-primary aria-checked:bg-secondary aria-checked:text-secondary-foreground aria-checked:ring-1 aria-checked:ring-primary"
           onClick={() => {
             onChange(modeOption.value)
           }}

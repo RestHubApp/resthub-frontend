@@ -69,6 +69,7 @@ export function usePaymentForm(order: OrderResponse, onPaid: (order: OrderRespon
     failure: 'No se pudo registrar el pago.',
     // Si cerraron la caja mientras tanto, se relee para mostrar el aviso.
     rereadOnError: (error) => (hasCode(error, 'cash_register_closed') ? [currentCashQueryKey] : []),
+    movesMoney: true,
     onSuccess: (paid) => {
       if (paid.status === 'paid') {
         onPaid(paid)

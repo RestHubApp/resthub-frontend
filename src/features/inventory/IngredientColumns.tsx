@@ -6,7 +6,8 @@ import { IngredientStatus } from './IngredientStatus'
 import type { StockAction } from './StockActionDialog'
 import { formatUnitCost } from './units'
 
-const NUMBER = 'tabular-nums'
+// Los números se alinean a la derecha, cabecera incluida: así se comparan de un vistazo.
+const NUMBER = 'text-right tabular-nums'
 
 /** Las columnas de la tabla de insumos; las acciones solo aparecen a quien puede gestionar. */
 export function buildIngredientColumns(

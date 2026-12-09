@@ -2,11 +2,9 @@ import { FormFooter } from '@/components/FormFooter'
 import { FormDialog } from '@/components/FormDialog'
 import { FormMessage } from '@/components/FormMessage'
 import { onSubmit } from '@/hooks/formSubmit'
-import { CustomerLookup } from './CustomerLookup'
 import { TakeawayConsent } from './TakeawayConsent'
 import { TakeawayFields } from './TakeawayFields'
 import { TakeawayModePicker } from './TakeawayModePicker'
-import { fromCustomer } from './takeawaySchema'
 import { useTakeawayForm } from './useTakeawayForm'
 
 interface TakeawayFormProps {
@@ -40,11 +38,6 @@ export function TakeawayForm({ onClose }: TakeawayFormProps) {
           value={mode}
           onChange={(next) => {
             form.setValue('mode', next)
-          }}
-        />
-        <CustomerLookup
-          onPick={(customer) => {
-            form.reset(fromCustomer(customer, form.getValues('mode')))
           }}
         />
         <TakeawayFields form={form} delivery={mode === 'delivery'} />

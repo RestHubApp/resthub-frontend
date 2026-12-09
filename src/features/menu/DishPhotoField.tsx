@@ -5,6 +5,7 @@ import * as icons from '@/components/icons'
 import { hasPhoto } from '@/hooks/useDishPhoto'
 import { DishPhotoPicker } from './DishPhotoPicker'
 import { useDishPhotoActions } from './useDishPhotoActions'
+import { SUBSECTION_TITLE } from '@/components/typography'
 
 interface DishPhotoFieldProps {
   readonly item: MenuItem
@@ -23,7 +24,7 @@ export function DishPhotoField({ item }: DishPhotoFieldProps) {
 
   return (
     <section aria-labelledby={`${id}-titulo`} className="flex flex-col gap-2">
-      <h3 id={`${id}-titulo`} className="m-0 text-sm font-semibold">
+      <h3 id={`${id}-titulo`} className={SUBSECTION_TITLE}>
         Foto del plato
       </h3>
       {hasPhoto(item.photo_version) ? (

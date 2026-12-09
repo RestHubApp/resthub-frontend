@@ -1,5 +1,4 @@
 import type { OrderResponse } from '@/api/types'
-import { EmptyState } from '@/components/EmptyState'
 import { SectionCard } from '@/components/SectionCard'
 import type { FlagFor } from '@/features/orders/noteFlags'
 import { KitchenCard } from './KitchenCard'
@@ -32,7 +31,8 @@ export function KitchenSection({
   return (
     <div className={isHiddenWhenEmptyOnPhone && isEmpty ? 'hidden sm:block' : undefined}>
       <SectionCard title={`${title} (${String(orders.length)})`} collapsible={isCollapsible}>
-        {isLoaded && isEmpty ? <EmptyState title={emptyTitle} /> : null}
+        {/* Una línea tenue: un recuadro vacío dentro de la tarjeta pesaba más que los pedidos. */}
+        {isLoaded && isEmpty ? <p className="m-0 text-base text-muted-foreground">{emptyTitle}</p> : null}
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {orders.map((order) => (
             <KitchenCard key={order.id} order={order} now={now} flagFor={flagFor} />

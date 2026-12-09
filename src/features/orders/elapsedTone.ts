@@ -16,6 +16,6 @@ export function elapsedLevel(isWatched: boolean, minutes: number): ElapsedLevel 
 /** Las clases de color de cada nivel. */
 export const TONE_BY_LEVEL: Readonly<Record<ElapsedLevel, string>> = {
   normal: 'bg-muted text-muted-foreground',
-  alert: 'bg-warning/15 text-warning',
-  late: 'bg-destructive text-white',
+  alert: 'bg-warning-surface text-warning',
+  late: 'bg-destructive text-destructive-foreground',
 }

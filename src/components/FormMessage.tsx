@@ -22,7 +22,7 @@ interface FormMessageProps {
 const TONE_CLASSES = {
   error: 'bg-destructive/10 text-destructive',
   ok: 'bg-success/10 text-success',
-  warning: 'bg-warning/10 text-warning',
+  warning: 'bg-warning-surface text-warning',
   info: 'bg-secondary text-secondary-foreground',
 } as const
 

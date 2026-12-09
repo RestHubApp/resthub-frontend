@@ -35,7 +35,7 @@ interface CloseCashButtonProps {
 export function CloseCashButton({ pending, expected, difference, open, onCancel, onConfirm }: CloseCashButtonProps) {
   return (
     <>
-      <Button type="submit" variant="destructive" className="px-5" disabled={pending}>
+      <Button type="submit" className="px-5" disabled={pending}>
         <Icon glyph={icons.cashRegister} size={18} />
         <span>{pending ? 'Cerrando…' : 'Cerrar caja'}</span>
       </Button>
@@ -56,7 +56,7 @@ export function CloseCashButton({ pending, expected, difference, open, onCancel,
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancelar</AlertDialogCancel>
-            <AlertDialogAction variant="destructive" onClick={onConfirm}>
+            <AlertDialogAction variant="danger" onClick={onConfirm}>
               Cerrar caja
             </AlertDialogAction>
           </AlertDialogFooter>

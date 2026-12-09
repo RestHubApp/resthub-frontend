@@ -1,11 +1,10 @@
-import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-query'
+import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { useMemo } from 'react'
 
-import { MAX_ORDER_NOTES_ORDERS, orderNotesQuery, orderNotesQueryKey } from '@/api/insights'
+import { MAX_ORDER_NOTES_ORDERS, orderNotesQuery } from '@/api/insights'
 import type { OrderNoteClassification } from '@/api/types'
 import { noteKeyOf } from './orderNoteKey'
 import { useClassifyPendingNotes } from './useClassifyPendingNotes'
-import { useServerEvent } from './useServerEvent'
 
 /** Cómo leyó la IA una nota: de un plato (`order_item_id`) o del pedido entero (`null`). */
 export type OrderNoteFlag = OrderNoteClassification
@@ -13,12 +12,6 @@ export type OrderNoteFlag = OrderNoteClassification
 export interface OrderNoteFlagsOptions {
   /** Sin permiso `insights.read` no hay que preguntar: el servidor respondería 403. */
   readonly enabled?: boolean
-  /**
-   * Abre su propia escucha del evento SSE `insights`. Si la pantalla ya
-   * escucha el canal y, ante `insights`, invalida `orderNotesQueryKey`, se
-   * pasa `false` para no abrir una segunda conexión.
-   */
-  readonly live?: boolean
   /** Pide clasificar las notas que siguen pendientes (una vez por nota). */
   readonly classifyPending?: boolean
 }
@@ -35,15 +28,15 @@ export interface OrderNoteFlags {
 
 /**
  * Las alergias y restricciones que la IA encontró en las notas de unos
- * pedidos (`GET /insights/order-notes`), al día con el evento SSE `insights`.
+ * pedidos (`GET /insights/order-notes`). El canal de avisos del armazón las
+ * relee con el tema `insights` (`store/liveTopics`).
  *
  * Pensado para el tablero de cocina: se le pasan los pedidos en pantalla y
  * cada ítem pregunta `flagFor(pedido, ítem)` para decidir si lleva el
  * distintivo de alergia.
  */
 export function useOrderNoteFlags(orderIds: readonly number[], options: OrderNoteFlagsOptions = {}): OrderNoteFlags {
-  const { enabled: isEnabled = true, live: isLive = true, classifyPending: isClassifyPending = true } = options
-  const queryClient = useQueryClient()
+  const { enabled: isEnabled = true, classifyPending: isClassifyPending = true } = options
   const ids = useMemo(() => [...new Set(orderIds)].sort((a, b) => a - b).slice(0, MAX_ORDER_NOTES_ORDERS), [orderIds])
   const isActive = isEnabled && ids.length > 0
 
@@ -54,10 +47,6 @@ export function useOrderNoteFlags(orderIds: readonly number[], options: OrderNot
     // que ya estaban siguen a la vista mientras se pregunta por la lista nueva.
     placeholderData: keepPreviousData,
   })
-
-  useServerEvent('insights', () => {
-    void queryClient.invalidateQueries({ queryKey: orderNotesQueryKey })
-  }, isActive && isLive)
 
   // Lo que se conserva de la consulta anterior puede traer pedidos que ya no están.
   const data = notes.data

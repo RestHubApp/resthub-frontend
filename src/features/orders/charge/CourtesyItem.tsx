@@ -32,7 +32,7 @@ export function CourtesyItem({ order, item }: CourtesyItemProps) {
   const isValid = (reason ?? '').trim().length >= MIN_TEXT
 
   return (
-    <li className="flex flex-col gap-2 rounded-md px-3 py-2 ring-1 ring-input">
+    <li className="flex flex-col gap-2 rounded-md px-3 py-2 ring-1 ring-border">
       <div className="flex items-center justify-between gap-2 text-sm">
         <span>
           {item.quantity} × {item.name}

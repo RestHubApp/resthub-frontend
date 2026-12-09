@@ -54,7 +54,7 @@ export function PreviewBanner({ account }: PreviewBannerProps) {
     <section
       ref={ref}
       aria-label="Vista previa"
-      className="sticky top-0 z-40 bg-warning text-white pt-[env(safe-area-inset-top)]"
+      className="sticky top-0 z-40 bg-warning text-warning-foreground pt-[env(safe-area-inset-top)]"
     >
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-1.5 sm:px-6">
         <p className="m-0 flex min-w-0 flex-[1_1_16rem] items-center gap-2 text-sm font-semibold">
@@ -66,7 +66,7 @@ export function PreviewBanner({ account }: PreviewBannerProps) {
         {remaining === null ? null : (
           <span
             role="timer"
-            className={`rounded-md px-2 py-0.5 text-sm font-semibold tabular-nums ${remaining.soon ? 'bg-white text-warning' : ''}`}
+            className={`rounded-md px-2 py-0.5 text-sm font-semibold tabular-nums ${remaining.soon ? 'bg-warning-foreground text-warning' : ''}`}
           >
             {remaining.label}
           </span>

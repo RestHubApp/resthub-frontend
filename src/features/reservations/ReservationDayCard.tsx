@@ -49,7 +49,7 @@ export function ReservationDayCard({ day, timeZone, canManage, onDayChange, onEd
           void reservations.refetch()
         }}
       />
-      <ul className="m-0 flex list-none flex-col gap-2 p-0">
+      <ul className="m-0 flex list-none flex-col divide-y divide-border p-0">
         {list.map((reservation) => (
           <ReservationRow
             key={reservation.id}

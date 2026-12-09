@@ -2,6 +2,7 @@ import { Link } from 'react-router'
 
 import { useHashFocus } from '@/hooks/useHashFocus'
 import { paths } from '@/services/paths'
+import { PAGE_TITLE, SECTION_TITLE } from '@/components/typography'
 
 /**
  * La versión de este texto. Es la misma que `TERMS_VERSION` en el backend
@@ -139,7 +140,7 @@ export function TermsView() {
     // Se dibuja dentro del armazón, que ya tiene su <main>: un artículo y no otro.
     <article className="mx-auto flex w-full max-w-3xl flex-col gap-6 py-2">
       <header className="flex flex-col gap-2">
-        <h1 className="m-0 font-heading text-2xl font-bold sm:text-3xl">Términos y condiciones del servicio</h1>
+        <h1 className={PAGE_TITLE}>Términos y condiciones del servicio</h1>
         <p className="m-0 text-sm text-muted-foreground">{`Versión ${TERMS_VERSION}.`}</p>
       </header>
       <nav aria-label="Índice de secciones">
@@ -158,7 +159,7 @@ export function TermsView() {
       </nav>
       {SECTIONS.map((section, index) => (
         <section key={section.id} id={section.id} tabIndex={-1} className="flex scroll-mt-4 flex-col gap-2 outline-none">
-          <h2 className="m-0 text-lg font-semibold">{`${String(index + 1)}. ${section.title}`}</h2>
+          <h2 className={SECTION_TITLE}>{`${String(index + 1)}. ${section.title}`}</h2>
           {section.paragraphs.map((paragraph) => (
             <p key={paragraph} className="m-0 leading-relaxed">
               {paragraph}

@@ -16,7 +16,7 @@ export function DishRowControl({ name, quantity, hasOptions, onChange }: DishRow
   }
   if (hasOptions) {
     return (
-      <span className="rounded-full bg-primary px-2.5 py-1 text-sm font-semibold text-primary-foreground tabular-nums">
+      <span className="flex h-11 min-w-11 items-center justify-center rounded-full bg-card px-2 text-base font-bold text-primary ring-1 ring-primary/40 tabular-nums">
         ×{quantity}
       </span>
     )
