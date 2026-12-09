@@ -71,5 +71,7 @@ test('VIS-21 el panel «Conexión en vivo» de la barra lateral con un pedido si
   await page.getByRole('button', { name: 'Conexión en vivo: en línea. 1 pedido sin enviar' }).click()
   const sheet = page.getByRole('dialog', { name: 'Conexión en vivo' })
   await expect(sheet.getByText('1 pedido sin enviar: Mesa 3.')).toBeVisible()
+  // La frase cambia cuando el canal de avisos termina de abrir: se espera a que esté en vivo.
+  await expect(sheet.getByText(/se actualiza solo, en tiempo real/u)).toBeVisible()
   await captureWindow(sheet, 'conexion-en-vivo')
 })

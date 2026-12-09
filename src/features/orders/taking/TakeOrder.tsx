@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react'
 
-import { useLiveUpdates } from '@/features/orders/useLiveUpdates'
 import { BackLink } from '@/components/BackLink'
 import { MenuPicker } from './MenuPicker'
 import { backPath, draftKey, type OrderTarget } from './orderTarget'
@@ -25,7 +24,6 @@ interface TakeOrderProps {
  * Las notas y las cantidades finas se ajustan en el resumen, que es opcional.
  */
 export function TakeOrder({ target, title, description, notice }: TakeOrderProps) {
-  useLiveUpdates()
   const key = draftKey(target)
   const lines = useDraftLines(key)
   const { add, setQuantity, setNotes } = useDraftActions()

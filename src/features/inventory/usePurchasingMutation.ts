@@ -1,6 +1,6 @@
 import type { QueryKey } from '@tanstack/react-query'
 
-import { inventoryQueryKey } from '@/api/inventory'
+import { STOCK_KEYS } from '@/store/liveTopics'
 import { useNotifiedMutation } from '@/store/useNotifiedMutation'
 
 interface PurchasingMutationOptions<TVariables, TResult> {
@@ -15,8 +15,8 @@ interface PurchasingMutationOptions<TVariables, TResult> {
 /**
  * Un cambio en compras: proveedores u órdenes.
  *
- * Relee el inventario entero de fondo: recibir una orden cambia el stock, las
- * alertas y las sugerencias a la vez.
+ * Relee de fondo todo lo que depende del stock: recibir una orden cambia las
+ * alertas, las sugerencias y los platos que la carta puede ofrecer.
  */
 export function usePurchasingMutation<TVariables, TResult>({
   mutationFn,
@@ -29,7 +29,7 @@ export function usePurchasingMutation<TVariables, TResult>({
     mutationFn,
     success,
     failure,
-    invalidate: [inventoryQueryKey],
+    invalidate: STOCK_KEYS,
     invalidateOnError,
     ...(onSuccess === undefined ? {} : { onSuccess }),
   })

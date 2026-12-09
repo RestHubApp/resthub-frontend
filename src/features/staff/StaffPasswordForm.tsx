@@ -1,16 +1,14 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useMutation } from '@tanstack/react-query'
 
-import { resetStaffPassword } from '@/api/staff'
 import type { StaffResponse } from '@/api/types'
 import { FormFooter } from '@/components/FormFooter'
 import { PasswordField } from '@/components/PasswordField'
 import { onSubmit } from '@/hooks/formSubmit'
 import { useAppForm } from '@/hooks/useAppForm'
 import { MIN_PASSWORD } from '@/services/fieldLimits'
-import { useNotifications } from '@/store/notifications'
 import * as icons from '@/components/icons'
 import { type ResetPasswordValues, resetPasswordSchema } from './staffSchema'
+import { useResetStaffPassword } from './useResetStaffPassword'
 
 interface StaffPasswordFormProps {
   readonly account: StaffResponse
@@ -29,14 +27,7 @@ export function StaffPasswordForm({ account, onDone }: StaffPasswordFormProps) {
     defaultValues: { new_password: '' },
   })
 
-  const push = useNotifications((state) => state.push)
-  const reset = useMutation({
-    mutationFn: (values: ResetPasswordValues) => resetStaffPassword(account.id, values),
-    onSuccess: () => {
-      push({ tone: 'info', message: `Contraseña de ${account.full_name} restablecida.` })
-      onDone()
-    },
-  })
+  const reset = useResetStaffPassword(account, onDone)
 
   return (
     <form

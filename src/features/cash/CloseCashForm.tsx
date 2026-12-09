@@ -14,7 +14,6 @@ import { useCloseCash } from './useCloseCash'
 
 interface CloseCashFormProps {
   readonly session: CashSession
-  readonly onClosed: (session: CashSession) => void
 }
 
 // eslint-disable-next-line security/detect-unsafe-regex -- sin retroceso catastrófico: recheck la clasifica como segura (ver sast.md)
@@ -27,7 +26,7 @@ const AMOUNT = /^\d{1,8}(?:[.,]\d{1,2})?$/u
  * conviene volver a contar antes de firmar el arqueo. Cerrar mueve dinero y
  * no se deshace, así que se confirma con el monto y la diferencia a la vista.
  */
-export function CloseCashForm({ session, onClosed }: CloseCashFormProps) {
+export function CloseCashForm({ session }: CloseCashFormProps) {
   const expected = toCents(session.summary?.expected_cash ?? '0')
   const { register, handleSubmit, formState, control } = useAppForm<CloseCashValues>({
     resolver: zodResolver(closeCashSchema),
@@ -35,7 +34,7 @@ export function CloseCashForm({ session, onClosed }: CloseCashFormProps) {
   })
   const cash = useWatch({ control, name: 'counted_cash' }).trim()
   const difference = AMOUNT.test(cash) ? toCents(cashAmountForApi(cash)) - expected : null
-  const close = useCloseCash(onClosed)
+  const close = useCloseCash()
 
   return (
     <form

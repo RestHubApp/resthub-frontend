@@ -124,6 +124,30 @@ test('GES-04 el encargado registra una merma, dos ajustes y una compra, revisa e
   expect(Object.fromEntries(stock)).toMatchObject({ 'Lomo de res': '4950.000', 'Cebolla roja': '2750.000', Culantro: '600.000' })
 })
 
+test('GES-57 el inventario abierto se actualiza solo cuando otro equipo registra una compra', async ({ page, local }) => {
+  covers('funcion:inventario.en-vivo')
+  await openAs(page, local.owner, '/inventario')
+  const row = page.getByRole('tabpanel', { name: /Insumos/u }).getByRole('row', { name: /Cebolla roja/u })
+  await expect(row).toContainText('3 kg')
+  // El canal de avisos ya está abierto: el panel de conexión lo dice.
+  await page.getByRole('button', { name: /^Conexión en vivo: en línea/u }).click()
+  await expect(page.getByText('lo que ves se actualiza solo, en tiempo real')).toBeVisible()
+  await page.keyboard.press('Escape')
+  // Una marca en la ventana: si la página se recargara, se perdería.
+  await page.evaluate(() => {
+    Reflect.set(window, 'withoutReload', true)
+  })
+
+  // Desde otro equipo entra una compra de 1,25 kg.
+  const all = await api(local).get<Ingredient[]>('/inventory/ingredients')
+  const onion = defined(all.find((ingredient) => ingredient.name === 'Cebolla roja'))
+  await api(local).post('/inventory/purchases', { ingredient_id: onion.id, quantity: '1250', unit_cost: '0.003', reason: 'Compra del mercado' })
+
+  await expect(row).toContainText('4.25 kg')
+  expect(await page.evaluate(() => Reflect.get(window, 'withoutReload') === true)).toBe(true)
+  await evidence(page, 'ges-57-inventario-en-vivo')
+})
+
 test('GES-05 el encargado da de alta y edita un insumo, busca y filtra los bajos, y decide si los platos sin insumos se agotan solos', async ({ page, local }) => {
   covers(
     'hoja:inventory/StockRulesSheet',

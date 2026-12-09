@@ -131,6 +131,15 @@ Además de `typecheck`, `lint`, `test` y `build`, el CI corre `pnpm knip`,
 - **TanStack Query**: toda consulta se define con `queryOptions` en `src/api/`
   (clave y `queryFn` juntas) y la vista la usa con `useQuery(xQuery(...))`.
   No se escriben `queryKey` a mano fuera de `src/api/`.
+- **Datos en vivo**: el canal de avisos del servidor (`GET /events`) es uno solo
+  por pestaña (`services/eventChannel.ts`) y lo abre el armazón
+  (`features/shell/ServerChannel.tsx`). Qué consultas deja viejas cada tema está
+  en una sola lista, `store/liveTopics.ts`: un tema nuevo del backend se agrega
+  ahí y todas las pantallas quedan cubiertas. Una pantalla no abre su propia
+  conexión ni invalida a mano por un aviso; para algo que no es una consulta
+  (mostrar una alerta) se suma con `useServerEvent`. Al reconectar se vuelve a
+  pedir todo lo de esa lista. Una mutación invalida igual lo que cambia: el
+  aviso es para los demás equipos, no un reemplazo.
 - **TypeScript**: `exactOptionalPropertyTypes` (una prop opcional que puede
   recibir `undefined` se declara `prop?: T | undefined`; se omite la clave en
   vez de pasar `undefined` a una API externa), `noPropertyAccessFromIndexSignature`

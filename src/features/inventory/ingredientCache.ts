@@ -1,8 +1,9 @@
 import { type QueryClient } from '@tanstack/react-query'
 
-import { ingredientsQuery, inventoryQueryKey, lowStockQuery } from '@/api/inventory'
+import { ingredientsQuery, lowStockQuery } from '@/api/inventory'
 import type { Ingredient, StockChange } from '@/api/types'
 import { byName, removeFromList, upsertInList } from '@/services/cacheList'
+import { STOCK_KEYS } from '@/store/liveTopics'
 
 /** Lo que devuelven el alta, la edición y los movimientos de un insumo. */
 export type IngredientResult = Ingredient | StockChange
@@ -34,12 +35,15 @@ function withAlert(list: readonly Ingredient[], ingredient: Ingredient): Ingredi
 
 /**
  * Pone el insumo como lo devolvió el servidor en la tabla y en las alertas, y
- * pide releer el resto del inventario de fondo: el libro, los costos de las
- * recetas y las mismas listas, por si otra persona cambió algo.
+ * pide releer de fondo todo lo que depende del stock: el libro, los costos de
+ * las recetas, los platos que quedan «Sin insumos» en la carta y lo que hay
+ * que reponer en el panel.
  */
 export function saveIngredient(queryClient: QueryClient, result: IngredientResult): void {
   const ingredient = ingredientOf(result)
   queryClient.setQueryData(ingredientsQuery.queryKey, (list) => list && withIngredient(list, ingredient))
   queryClient.setQueryData(lowStockQuery.queryKey, (list) => list && withAlert(list, ingredient))
-  void queryClient.invalidateQueries({ queryKey: inventoryQueryKey })
+  for (const queryKey of STOCK_KEYS) {
+    void queryClient.invalidateQueries({ queryKey })
+  }
 }

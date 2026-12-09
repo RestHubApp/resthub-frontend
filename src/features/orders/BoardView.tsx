@@ -8,7 +8,7 @@ import { BoardHeaderActions } from './BoardHeaderActions'
 import { countByType } from './boardColumns'
 import { OrderDialogs } from './OrderDialogs'
 import { useActiveOrders } from './useActiveOrders'
-import { useLiveUpdates } from './useLiveUpdates'
+import { useScreenLiveStatus } from '@/store/liveStatus'
 import { useNow } from './useNow'
 
 /**
@@ -19,7 +19,7 @@ import { useNow } from './useNow'
  * tarjeta: al cobrar, la tarjeta sale del tablero y el vuelto sigue a la vista.
  */
 export function BoardView() {
-  const live = useLiveUpdates()
+  const live = useScreenLiveStatus()
   const now = useNow()
   const { active, orders, flagFor } = useActiveOrders()
   const [type, setType] = useState<TypeFilterValue>('all')

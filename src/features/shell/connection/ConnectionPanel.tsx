@@ -22,9 +22,7 @@ function stateDetail(state: ConnectionState, live: LiveStatus | null): string {
   if (state === 'reconnecting') {
     return 'Se cortó la actualización en tiempo real y se está volviendo a conectar. Lo que ves puede tener unos segundos de atraso.'
   }
-  return live === 'live'
-    ? 'Hay internet y la pantalla se actualiza sola, en tiempo real.'
-    : 'Hay internet. Pedidos, cocina y el tablero se actualizan solos en tiempo real.'
+  return live === 'live' ? 'Hay internet y lo que ves se actualiza solo, en tiempo real.' : 'Hay internet.'
 }
 
 /**

@@ -4,6 +4,7 @@ import { orderQueryKey, ordersQueryKey } from '@/api/orders'
 import { tablesQueryKey } from '@/api/tables'
 import type { OrderResponse } from '@/api/types'
 import { errorStatus } from '@/services/apiError'
+import { PAYMENT_KEYS } from '@/store/liveTopics'
 import { useNotifiedMutation } from '@/store/useNotifiedMutation'
 
 interface OrderActionOptions<TVariables> {
@@ -17,6 +18,8 @@ interface OrderActionOptions<TVariables> {
   readonly shouldRereadOnError?: boolean
   /** Lo que además se relee si falla, según el error (la caja, si la cerraron). */
   readonly rereadOnError?: (error: unknown) => readonly QueryKey[]
+  /** Un cobro o su anulación: además de pedidos y mesas, se releen la caja y el gasto del cliente. */
+  readonly movesMoney?: boolean
 }
 
 // El servidor rechazó el cambio porque el pedido cambió mientras tanto.
@@ -36,6 +39,7 @@ export function useOrderAction<TVariables = void>({
   onSuccess,
   shouldRereadOnError = false,
   rereadOnError,
+  movesMoney = false,
 }: OrderActionOptions<TVariables>) {
   // Con un 409 se relee: reintentar con el dato viejo volvería a fallar. Un
   // corte de red no relee: sin señal la consulta tampoco llegaría.
@@ -49,7 +53,7 @@ export function useOrderAction<TVariables = void>({
     updateCache: (queryClient, order) => {
       queryClient.setQueryData(orderQueryKey(order.id), order)
     },
-    invalidate: [ordersQueryKey, tablesQueryKey],
+    invalidate: [ordersQueryKey, tablesQueryKey, ...(movesMoney ? PAYMENT_KEYS : [])],
     invalidateOnError: rereadKeys,
     // El aviso y lo que sigue esperan a que las listas estén al día.
     shouldWait: true,

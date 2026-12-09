@@ -10,7 +10,7 @@ import { OrderDetailBody } from './OrderDetailBody'
 import { RetryQueryError } from '@/components/RetryQueryError'
 import { isActive } from './orderLabels'
 import { useAllergyFlags } from './useAllergyFlags'
-import { useLiveUpdates } from './useLiveUpdates'
+import { useScreenLiveStatus } from '@/store/liveStatus'
 
 /**
  * Un pedido: sus platos, su estado y el paso que sigue.
@@ -21,7 +21,7 @@ import { useLiveUpdates } from './useLiveUpdates'
  */
 export function OrderDetailView() {
   const orderId = Number(useParams()['orderId'])
-  const live = useLiveUpdates()
+  const live = useScreenLiveStatus()
   const orderResult = useQuery({ ...orderQuery(orderId), enabled: Number.isInteger(orderId) })
   const notes = useAllergyFlags(Number.isInteger(orderId) ? [orderId] : [])
 

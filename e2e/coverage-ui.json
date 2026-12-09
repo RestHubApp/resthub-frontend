@@ -1,5 +1,5 @@
 {
-  "total": 509,
+  "total": 510,
   "byType": {
     "ruta": 40,
     "confirmacion": 22,
@@ -7,7 +7,7 @@
     "dialogo": 34,
     "hoja": 14,
     "pestanas": 4,
-    "funcion": 304,
+    "funcion": 305,
     "estado": 76,
     "rol": 6
   },
@@ -1522,6 +1522,12 @@
       "id": "funcion:inventario.monto-aprobacion",
       "type": "funcion",
       "description": "Cambiar en «Reglas de stock» el monto desde el que una merma pide aprobación, o apagarlo",
+      "origin": "e2e/inventory/functions/management.json"
+    },
+    {
+      "id": "funcion:inventario.en-vivo",
+      "type": "funcion",
+      "description": "El inventario abierto se actualiza solo, sin recargar, cuando otro equipo mueve stock",
       "origin": "e2e/inventory/functions/management.json"
     },
     {

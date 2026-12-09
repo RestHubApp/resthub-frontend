@@ -1,6 +1,7 @@
-import { useMutation } from '@tanstack/react-query'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useNavigate } from 'react-router'
 
+import { ownSessionsQueryKey } from '@/api/accountSecurity'
 import { changeOwnPassword } from '@/api/auth'
 import { paths } from '@/services/paths'
 import { useSession } from '@/store/session'
@@ -11,10 +12,12 @@ import type { ChangePasswordForm } from './passwordSchema'
  * Mutación del cambio de contraseña propia.
  *
  * Al terminar renueva el token (y limpia el formulario con `onRenewed`) o, si
- * la sesión ya no sirve, vuelve al acceso.
+ * la sesión ya no sirve, vuelve al acceso. El servidor cierra las demás
+ * sesiones de la cuenta, así que la lista de sesiones se relee.
  */
 export function useChangePassword(onRenewed: () => void) {
   const navigate = useNavigate()
+  const queryClient = useQueryClient()
 
   return useMutation({
     // El token se toma al enviar: si otra pestaña entra con otra cuenta
@@ -30,6 +33,7 @@ export function useChangePassword(onRenewed: () => void) {
     onSuccess: ({ response, origin }) => {
       const result = followWithNewToken(response, origin)
       if (result === 'renovada') {
+        void queryClient.invalidateQueries({ queryKey: ownSessionsQueryKey })
         onRenewed()
       } else if (result === 'cerrada') {
         void navigate(paths.login, { replace: true })

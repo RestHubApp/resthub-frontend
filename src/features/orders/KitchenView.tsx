@@ -4,7 +4,7 @@ import { KitchenSection } from './kitchen/KitchenSection'
 import { LiveIndicator } from './LiveIndicator'
 import { RetryQueryError } from '@/components/RetryQueryError'
 import { useActiveOrders } from './useActiveOrders'
-import { useLiveUpdates } from './useLiveUpdates'
+import { useScreenLiveStatus } from '@/store/liveStatus'
 import { useNow } from './useNow'
 
 // En cocina el tiempo corre rápido: se refresca cada quince segundos.
@@ -17,7 +17,7 @@ const REFRESH_MS = 15_000
  * pedido más antiguo al más nuevo, sin precios ni cobro. Se actualiza sola.
  */
 export function KitchenView() {
-  const live = useLiveUpdates()
+  const live = useScreenLiveStatus()
   const now = useNow(REFRESH_MS)
   const { active, orders, flagFor } = useActiveOrders()
   const inKitchen = orders.filter((order) => order.status === 'in_kitchen')

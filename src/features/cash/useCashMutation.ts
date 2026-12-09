@@ -6,7 +6,6 @@ interface CashMutationOptions<TVariables> {
   readonly mutationFn: (variables: TVariables) => Promise<CashSession>
   readonly success: (session: CashSession) => string
   readonly failure: string
-  readonly onSuccess?: (session: CashSession) => void
 }
 
 /**
@@ -16,7 +15,7 @@ interface CashMutationOptions<TVariables> {
  * Si el servidor lo rechaza porque otro equipo ya abrió o cerró la caja (409 o
  * 404), también relee: el aviso sale y la pantalla deja de mostrar el turno viejo.
  */
-export function useCashMutation<TVariables>({ mutationFn, success, failure, onSuccess }: CashMutationOptions<TVariables>) {
+export function useCashMutation<TVariables>({ mutationFn, success, failure }: CashMutationOptions<TVariables>) {
   return useNotifiedMutation({
     mutationFn,
     success,
@@ -27,6 +26,5 @@ export function useCashMutation<TVariables>({ mutationFn, success, failure, onSu
     },
     invalidate: [cashQueryKey],
     invalidateOnError: [cashQueryKey],
-    ...(onSuccess === undefined ? {} : { onSuccess }),
   })
 }

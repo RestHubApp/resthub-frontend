@@ -10,11 +10,10 @@ import { CloseCashForm } from './CloseCashForm'
 interface CashCurrentSectionsProps {
   /** La caja actual; `undefined` mientras carga. */
   readonly current: CurrentCash | undefined
-  readonly onClosed: () => void
 }
 
 /** Lo que depende del estado de la caja: abrirla si está cerrada, o el turno en curso con su cierre. */
-export function CashCurrentSections({ current, onClosed }: CashCurrentSectionsProps) {
+export function CashCurrentSections({ current }: CashCurrentSectionsProps) {
   const timeZone = useTimeZone()
   const shift = current?.session ?? null
   // Con la caja ya abierta, `?accion=abrir-caja` no aplica: se borra de la dirección.
@@ -32,7 +31,7 @@ export function CashCurrentSections({ current, onClosed }: CashCurrentSectionsPr
             <CashSummaryView session={shift} summary={shift.summary} />
           </SectionCard>
           <SectionCard title="Cerrar caja" description="Cuenta el efectivo de la caja, propinas en efectivo incluidas.">
-            <CloseCashForm session={shift} onClosed={onClosed} />
+            <CloseCashForm session={shift} />
           </SectionCard>
         </>
       ) : null}
